@@ -1,0 +1,5 @@
+data/raw/
+styleguide/moodboard/
+__pycache__/
+.DS_Store
+.venv/

@@ -1,0 +1,60 @@
+/* NYC Buildings: design tokens. The single source for site, styleguide and slides.
+   Palette validated for colour-blind separation on --paper (see styleguide/index.html). */
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* Type: Jost = drawing titles and labels, Newsreader = reading text, Plex Mono = figures */
+  --font-display: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-text: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-figure: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* Scale (1.25, base 18px) */
+  --fs-plate: 0.75rem;     /* 12px  PLATE 01, eyebrows, axis labels: caps, tracked */
+  --fs-caption: 0.875rem;  /* 14px  captions, notes, legends */
+  --fs-body: 1.125rem;     /* 18px  narrative */
+  --fs-lede: 1.4rem;       /* 22px  chapter openers */
+  --fs-h2: 2rem;           /* 32px  chapter titles */
+  --fs-h1: 3.5rem;         /* 56px  title */
+  --fs-stat: 4.5rem;       /* 72px  one headline number per chapter */
+  --track-caps: 0.14em;
+
+  /* Paper and ink */
+  --paper: #F6F4EE;        /* trace paper */
+  --paper-2: #EDEAE1;      /* panels, table stripes */
+  --ink: #1C1B19;          /* text, axes */
+  --ink-2: #4E4B45;        /* secondary text */
+  --ink-3: #8A867C;        /* tertiary text, ticks */
+  --rule: #D6D2C6;         /* hairlines, dashed grid */
+
+  /* Story roles */
+  --modern: #3D5BD9;       /* blueprint: built 1945 or later, new builds */
+  --historic: #6B675E;     /* graphite: built before 1945, existing stock */
+  --stock: #B9B4A8;        /* graphite tint: pre-1880 or year unknown */
+  --lost: #1C1B19;         /* demolished: drawn as dashed outline + 45° hatch, never a fill */
+  --highlight: #E9E35A;    /* marker-pen highlight behind a key phrase (text only) */
+
+  /* Land use (PLUTO, folded). Order is fixed: it is the CVD-safe adjacency. */
+  --lu-residential: #C9A227;   /* ochre */
+  --lu-commercial: #D9572F;    /* brick */
+  --lu-institutional: #3D5BD9; /* blueprint */
+  --lu-openspace: #2E8B57;     /* park */
+  --lu-industrial: #9A5FC4;    /* lilac */
+  --lu-mixed: #C9A227;         /* ochre + brick stripe, see .hatch-mixed */
+  --lu-other: #B9B4A8;         /* transport, parking, vacant: graphite tint + dots */
+
+  /* Labor (BLS OEWS): one hue, light to dark = lower to higher wage */
+  --wage-1: #D9E0F7; --wage-2: #A9B8EE; --wage-3: #7189E3; --wage-4: #3D5BD9; --wage-5: #263A94;
+
+  /* Line work */
+  --hair: 0.5px;
+  --line: 1px;
+  --dash-grid: 2 4;
+  --dash-lost: 4 3;
+
+  /* Space (4px grid) */
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 112px;
+  --measure: 38rem;        /* reading column */
+  --plate: 72rem;          /* figure width */
+}
