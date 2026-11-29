@@ -4,87 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Buildings: a story behind every one</title>
-<meta name="description" content="868,596 buildings stand in New York City. Where they stand, what stood there before, and who built them.">
+<meta name="description" content="868,596 buildings stand in New York City. Where they stand, what the land was before them, and who built them.">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
 <!-- 00 · TITLE -->
-<header class="plate">
+<header class="plate plate-title-sheet">
   <div class="plate-head"><span class="plate-no">00</span><span class="plate-title">NYC Buildings</span><span class="plate-meta">40.7128° N, 74.0060° W</span></div>
   <h1>There is a story behind every building in New York</h1>
-  <p class="lede">868,596 buildings stand across the five boroughs in 2026. Each one sits on land that was something else first, and each was raised by people whose work we rarely see.</p>
+  <p class="lede">868,596 buildings stand across the five boroughs in 2026. Each one sits on ground that was something else first, and each was raised by workers whose wages tell a story of their own.</p>
 </header>
 
-<!-- 01 · OVERVIEW: running total, count then volume -->
+<!-- 01 · OVERVIEW: vertical scroll, count -> volume -> lost -> zoom 2026 -->
 <section class="plate" id="plate-overview">
-  <div class="plate-head"><span class="plate-no">01</span><span class="plate-title">Section A–A′ · Accumulation, 1880–2026</span></div>
+  <div class="plate-head"><span class="plate-no">01</span><span class="plate-title">Section A–A′ · Accumulation, 1880–2026</span><span class="plate-meta">n = 868,596 standing</span></div>
   <div class="key">
-    <span><i class="sw" style="background:var(--stock)"></i>Before 1880 or year unknown</span>
-    <span><i class="sw" style="background:var(--historic)"></i>Historic, built 1880–1944</span>
-    <span><i class="sw" style="background:var(--modern)"></i>Modern, built 1945 or later</span>
-    <span><i class="sw lost"></i>Demolished (recorded from 1996)</span>
+    <span><i class="sw" style="background:var(--historic)"></i>Historic, built before 1961</span>
+    <span><i class="sw" style="background:var(--modern)"></i>Modern, built 1961 or later</span>
+    <span><i class="sw" style="background:var(--lost)"></i>Demolished (recorded from 1996)</span>
   </div>
   <div class="scrolly">
     <div class="steps">
-      <div class="step" data-chart="overview" data-step="count"><p>Every bar is one year. Its height is the number of buildings standing that year.</p></div>
-      <div class="step" data-chart="overview" data-step="volume"><p>Weigh each building by its volume instead, footprint × roof height, and the modern era swells.</p></div>
-      <div class="step" data-chart="overview" data-step="lost"><p>Below the line: what has come down since 1996. New buildings rarely arrive on empty land.</p></div>
-      <div class="step" data-chart="overview" data-step="zoom"><p>Take the last bar, 2026: the city as it stands today.</p></div>
+      <div class="step is-active" data-chart="overview" data-step="count">
+        <span class="step-tag">01.1 · COUNT</span>
+        <p>Every bar is one year. Its height is the running total of buildings standing in New York City—reaching <strong>868,596</strong> in 2026.</p>
+      </div>
+      <div class="step" data-chart="overview" data-step="volume">
+        <span class="step-tag">01.2 · VOLUME &amp; THE 1961 LINE</span>
+        <p>Weigh each building by its volume instead—footprint × roof height—and the modern era swells sharply.</p>
+        <p class="caption">We draw the modern cut-off at <strong>1961</strong>: the year NYC's Zoning Resolution replaced 1916 setback rules with Floor Area Ratio and plaza bonuses, ushering in sheer towers (and cleanly clearing earlier 1945/1960 tax-record rounding spikes). Built since 1961, just <strong>22.1%</strong> of buildings hold <strong>39.5%</strong> of total volume.</p>
+      </div>
+      <div class="step" data-chart="overview" data-step="lost">
+        <span class="step-tag">01.3 · DEMOLITIONS</span>
+        <p>Below the baseline hangs what has come down since 1996. In New York, new buildings rarely arrive on empty ground.</p>
+      </div>
+      <div class="step" data-chart="overview" data-step="zoom">
+        <span class="step-tag">01.4 · ISOLATE 2026</span>
+        <p>Take that final bar—<strong>2026</strong>: the city as it stands today. Next, we unpack that single bar across three architectural plates: where the buildings stand, what ground lies beneath them, and who raised them.</p>
+        <button type="button" class="binder-jump" id="enter-binder">Open Plates 02–04 ↓</button>
+      </div>
     </div>
     <div class="fig" id="fig-overview"></div>
   </div>
+  <details class="data-table" id="table-overview">
+    <summary>Data table · Plate 01 milestones (1880–2026)</summary>
+    <div class="table-wrap"></div>
+  </details>
 </section>
 
-<!-- 02 · PHYSICAL: the 2026 bar as a pictorial chart -->
-<section class="plate" id="plate-snapshot">
-  <div class="plate-head"><span class="plate-no">02</span><span class="plate-title">Plan · Where they stand, 2026</span></div>
-  <div class="scrolly">
-    <div class="steps">
-      <div class="step" data-chart="snapshot" data-step="units"><p>One mark is 1,000 buildings. [historic vs modern share]</p></div>
-      <div class="step" data-chart="snapshot" data-step="borough"><p>Sorted by borough: Queens holds 38.5% of the city's buildings, Manhattan 5.1%.</p></div>
-      <div class="step" data-chart="snapshot" data-step="volume"><p>Sized by volume, the order flips: Manhattan holds <mark>33.8% of the city's building volume</mark>, Queens 22.9%.</p></div>
+<!-- 02–04 · ARCHITECTURAL DRAWING BINDER (click + keyboard controls) -->
+<section class="plate binder-section" id="binder" aria-label="Plates 02 to 04 Architectural Drawing Binder" tabindex="-1">
+  <div class="binder-sheet">
+    <div class="plate-head">
+      <span class="plate-no" id="binder-no">02</span>
+      <span class="plate-title" id="binder-title">Plan · Where they stand, 2026</span>
+      <span class="plate-meta" id="binder-meta">5 boroughs · 868,596 buildings</span>
     </div>
-    <div class="fig" id="fig-snapshot"></div>
-  </div>
-</section>
 
-<!-- 03 · HISTORICAL: land before vs now -->
-<section class="plate" id="plate-landuse">
-  <div class="plate-head"><span class="plate-no">03</span><span class="plate-title">Section B–B′ · What the land was before</span></div>
-  <div class="scrolly">
-    <div class="steps">
-      <div class="step" data-chart="landuse" data-step="then"><p>[Land use in 2002, from the first archived PLUTO]</p></div>
-      <div class="step" data-chart="landuse" data-step="flow"><p>[Lots that changed use, old → new]</p></div>
-      <div class="step" data-chart="landuse" data-step="now"><p>[Land use today]</p></div>
+    <div class="binder-body">
+      <!-- Left narrative & beat rail (updates per plate & beat) -->
+      <aside class="binder-rail">
+        <div class="binder-eyebrow" id="binder-eyebrow">02.1 · SHARE OF BUILDINGS</div>
+        <h2 class="binder-heading" id="binder-heading">Where NYC's buildings stand</h2>
+        <div class="binder-copy" id="binder-copy"></div>
+        <div class="binder-stat" id="binder-stat"></div>
+        <div class="binder-key key" id="binder-key"></div>
+        <div class="binder-beats" id="binder-beats" role="tablist" aria-label="Plate story beats"></div>
+      </aside>
+
+      <!-- Right chart stage: each plate has its own dedicated panel -->
+      <div class="binder-stage">
+        <div class="binder-panel is-active" data-plate="snapshot" id="fig-snapshot"></div>
+        <div class="binder-panel" data-plate="landuse" id="fig-landuse"></div>
+        <div class="binder-panel" data-plate="labor" id="fig-labor"></div>
+      </div>
     </div>
-    <div class="fig" id="fig-landuse"></div>
+
+    <!-- Persistent architectural title block -->
+    <nav class="title-block" aria-label="Drawing binder navigation">
+      <div class="tb-tabs" role="tablist" aria-label="Plates 02 to 04">
+        <button type="button" class="tb-tab is-active" role="tab" aria-selected="true" data-plate="snapshot">
+          <span class="num">02</span> Physical · Boroughs
+        </button>
+        <button type="button" class="tb-tab" role="tab" aria-selected="false" data-plate="landuse">
+          <span class="num">03</span> Historical · Beneath the City
+        </button>
+        <button type="button" class="tb-tab" role="tab" aria-selected="false" data-plate="labor">
+          <span class="num">04</span> Social · Who Raised Them
+        </button>
+      </div>
+      <div class="tb-nav">
+        <span class="tb-progress num" id="tb-progress">1 / 7</span>
+        <button type="button" class="tb-btn" id="tb-prev" aria-label="Previous beat">← Prev</button>
+        <button type="button" class="tb-btn tb-btn-next" id="tb-next" aria-label="Next beat">Next →</button>
+        <span class="tb-hint">← → keys</span>
+      </div>
+    </nav>
   </div>
+
+  <details class="data-table" id="table-binder">
+    <summary id="table-binder-summary">Data table · Plate 02</summary>
+    <div class="table-wrap" id="table-binder-wrap"></div>
+  </details>
 </section>
 
-<!-- 04 · SOCIAL: who built it -->
-<section class="plate" id="plate-labor">
-  <div class="plate-head"><span class="plate-no">04</span><span class="plate-title">Elevation · Who raised them</span></div>
-  <div class="scrolly">
-    <div class="steps">
-      <div class="step" data-chart="labor" data-step="roles"><p>[The trades on a building site, from excavation to finish]</p></div>
-      <div class="step" data-chart="labor" data-step="wages"><p>[What each earns in the NYC metro, BLS OEWS]</p></div>
-    </div>
-    <div class="fig" id="fig-labor"></div>
-  </div>
-</section>
-
-<!-- 05 · TAKEAWAY -->
-<section class="plate" id="plate-end">
-  <div class="plate-head"><span class="plate-no">05</span><span class="plate-title">Detail · One building</span></div>
-  <p class="lede">[One real building, told through all three layers: where it stands, what the lot was before, who built it.]</p>
-  <p class="lede">There is a story behind every building in New York.</p>
-</section>
-
-<!-- NOTES -->
+<!-- CLOSING SYNTHESIS & NOTES -->
 <footer class="plate" id="notes">
-  <div class="plate-head"><span class="plate-no">N</span><span class="plate-title">Notes, sources, methods</span></div>
-  <p class="caption">Data: NYC Office of Technology &amp; Innovation, Building Footprints and Building Historic; NYC Department of City Planning, MapPLUTO; U.S. Bureau of Labor Statistics, OEWS. Full citations and methods are in the <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">project README</a>.</p>
+  <div class="closing-line">
+    <p class="lede">868,596 buildings—unevenly stacked across five boroughs, anchored in ground that was once farmland, marsh, or water, and raised by generations of builders. There is a story behind every building in New York.</p>
+  </div>
+  <div class="plate-head"><span class="plate-no">N</span><span class="plate-title">Notes, sources, methods</span><span class="plate-meta">NYC Buildings · 2026</span></div>
+  <p class="caption"><strong>Data:</strong> NYC Office of Technology &amp; Innovation (Building Footprints &amp; Building Historic); NYC Department of City Planning (PLUTO); USDA Natural Resources Conservation Service (NYC Soil Survey, SSURGO 5-county survey); U.S. Bureau of Labor Statistics (OEWS MSA 35620; <em>Union Wages &amp; Hours: Building Trades</em> 1907–1979 via FRASER; CES &amp; CPI-U via FRED). Full citations, assumptions, and build rules live in the <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">project README</a>.</p>
 </footer>
 
 <div class="tip" role="tooltip"></div>

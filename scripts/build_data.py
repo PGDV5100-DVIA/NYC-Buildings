@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / "data" / "raw", ROOT / "data"
 
 TA, TB = 1880, 2026
-MODERN_YEAR = 1945                    # built in or after = "modern"; see README > Methods
+MODERN_YEAR = 1961                    # 1961 Zoning Resolution cut-off; see README > Methods
 KEEP_CODES = {2100, 1006}             # building, cantilevered building
 HIST_CODES = KEEP_CODES | {None}      # most historic demolitions carry no feature code
 BORO = {"1": "Manhattan", "2": "Bronx", "3": "Brooklyn", "4": "Queens", "5": "Staten Island"}
@@ -78,7 +78,7 @@ def main():
         if TA <= dy <= TB:
             tl[dy][2] += 1; tl[dy][5] += v
     overview = {
-        "range": [TA, TB],
+        "range": [TA, TB], "modernYear": MODERN_YEAR,
         "fields": ["year", "standing", "gone", "lost", "standingVol", "goneVol", "lostVol"],
         "timeline": [[y, *tl[y][:3], *(round(x) for x in tl[y][3:])] for y in sorted(tl)],
         "base": {k: [c, round(v)] for k, (c, v) in base.items()},

@@ -21,31 +21,39 @@
   --track-caps: 0.14em;
 
   /* Paper and ink */
-  --paper: #F6F4EE;        /* trace paper */
-  --paper-2: #EDEAE1;      /* panels, table stripes */
+  --paper: #F5F2EB;        /* warm cotton rag paper */
+  --paper-2: #EAE5DA;      /* panels, table stripes */
   --ink: #1C1B19;          /* text, axes */
-  --ink-2: #4E4B45;        /* secondary text */
-  --ink-3: #8A867C;        /* tertiary text, ticks */
-  --rule: #D6D2C6;         /* hairlines, dashed grid */
+  --ink-2: #4E4A44;        /* secondary text */
+  --ink-3: #878177;        /* tertiary text, ticks */
+  --rule: #D4CEC1;         /* hairlines, dashed grid */
 
   /* Story roles */
-  --modern: #3D5BD9;       /* blueprint: built 1945 or later, new builds */
-  --historic: #6B675E;     /* graphite: built before 1945, existing stock */
-  --stock: #B9B4A8;        /* graphite tint: pre-1880 or year unknown */
-  --lost: #1C1B19;         /* demolished: drawn as dashed outline + 45° hatch, never a fill */
-  --highlight: #E9E35A;    /* marker-pen highlight behind a key phrase (text only) */
+  --modern: #3E5F7A;       /* cyanotype slate: built 1961 or later (1961 Zoning Resolution) */
+  --historic: #8A7E72;     /* warm limestone: built before 1961 (includes pre-1880 stock) */
+  --lost: #C85A32;         /* burnt terracotta-orange: demolished since 1996 (high contrast vs cyanotype) */
 
-  /* Land use (PLUTO, folded). Order is fixed: it is the CVD-safe adjacency. */
-  --lu-residential: #C9A227;   /* ochre */
-  --lu-commercial: #D9572F;    /* brick */
-  --lu-institutional: #3D5BD9; /* blueprint */
-  --lu-openspace: #2E8B57;     /* park */
-  --lu-industrial: #9A5FC4;    /* lilac */
-  --lu-mixed: #C9A227;         /* ochre + brick stripe, see .hatch-mixed */
-  --lu-other: #B9B4A8;         /* transport, parking, vacant: graphite tint + dots */
+  /* Boroughs · Plate 02 (architectural mineral inks, distinct from Plate 03 land-use wash).
+     NYC agencies have no unified 5-borough hex standard; lightness-staggered order passes CVD
+     for all pairs (worst ΔE 24.3 deuteranopia, 16.7 protanopia). */
+  --boro-mn: #26435E;      /* Manhattan: harbor navy (L* 27.4) */
+  --boro-bk: #8E4638;      /* Brooklyn: iron-oxide brownstone (L* 38.6) */
+  --boro-qn: #2E7D78;      /* Queens: verdigris teal (L* 47.8) */
+  --boro-bx: #BA7A3A;      /* Bronx: burnt bronze (L* 56.7) */
+  --boro-si: #A59E92;      /* Staten Island: coastal limestone (L* 65.4) */
 
-  /* Labor (BLS OEWS): one hue, light to dark = lower to higher wage */
-  --wage-1: #D9E0F7; --wage-2: #A9B8EE; --wage-3: #7189E3; --wage-4: #3D5BD9; --wage-5: #263A94;
+  /* Land use (PLUTO, folded — NYC DCP convention, softened architectural wash).
+     Lightness-staggered order passes CVD check for both adjacent (ΔE ≥ 27.8) and all pairs (ΔE ≥ 18.2). */
+  --lu-residential: #E2C478;   /* warm wheat */
+  --lu-commercial: #C2604E;    /* weathered terracotta */
+  --lu-institutional: #3E5F7A; /* cyanotype slate */
+  --lu-openspace: #8AA77E;     /* architectural sage */
+  --lu-industrial: #9E83A8;    /* dusty mauve */
+  --lu-mixed: #DCA270;         /* warm apricot + architectural cross-grid, see #h-mixed */
+  --lu-other: #CCC5B9;         /* transport, parking, vacant: vellum tint + dots */
+
+  /* Labor (BLS OEWS): cyanotype wash, light to dark = lower to higher wage */
+  --wage-1: #DCE4EA; --wage-2: #B4C6D3; --wage-3: #84A0B4; --wage-4: #577892; --wage-5: #2C455A;
 
   /* Line work */
   --hair: 0.5px;

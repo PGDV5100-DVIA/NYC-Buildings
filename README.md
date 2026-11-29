@@ -14,11 +14,10 @@ A scrolling data story in D3.js, published with GitHub Pages. It starts with eve
 
 | Plate | Layer | Shows | Data |
 |---|---|---|---|
-| 01 | Overview | Running total of buildings 1880–2026, by count, then by volume, with demolitions | S1, S2 |
-| 02 | Physical | 2026 as a pictorial chart: historic vs modern, then each borough's share of buildings vs share of volume | S1, S3 |
-| 03 | Historical | Land use before vs today, lot by lot | S3, S4 |
-| 04 | Social | The trades that raise a building and their wages | S5 |
-| 05 | Takeaway | One building through all three layers | all |
+| 01 | Overview (Scroll) | Running total of buildings 1880–2026 (`count` → `volume` w/ 1961 Zoning cut-off → `lost` → `zoom 2026`) | S1, S2 |
+| 02 | Physical (Binder) | Paired 100% pictorial percentage bars: 5-borough count vs. volume rank flip | S1 |
+| 03 | Historical (Binder) | 2-level horizontal icicle: pre-urban ground (USDA Soil Survey) → 2026 PLUTO land use + aligned 1880–2026 era histograms | S1, S3, S4 |
+| 04 | Social (Binder) | 100% pictorial workforce roles → payroll wage disparity (`N × median wage`) → 1907–2025 historical wages anchored to building eras | S1, S5 |
 
 ---
 
@@ -28,9 +27,9 @@ A scrolling data story in D3.js, published with GitHub Pages. It starts with eve
 |---|---|---|---|---|
 | S1 | Building Footprints | NYC Office of Technology and Innovation (OTI) | ArcGIS `BUILDING_view/FeatureServer/0` | Standing buildings: construction year, roof height, footprint area, BBL |
 | S2 | Building Historic | NYC OTI | ArcGIS `BUILDING_HISTORIC_view/FeatureServer/0` | Demolished buildings and demolition year |
-| S3 | PLUTO (Primary Land Use Tax Lot Output) | NYC Department of City Planning (DCP) | NYC Open Data `64uk-42ks` | Current land use per tax lot |
-| S4 | PLUTO archive, earliest release (2002) | NYC DCP | Bytes of the Big Apple archive | Land use before (Plate 03). *Not yet fetched* |
-| S5 | Occupational Employment and Wage Statistics (OEWS), New York–Newark–Jersey City MSA (35620) | U.S. Bureau of Labor Statistics | bls.gov/oes | Construction trades and wages (Plate 04). *Not yet fetched* |
+| S3 | PLUTO (Primary Land Use Tax Lot Output) | NYC Department of City Planning (DCP) | NYC Open Data `64uk-42ks` | Current land use & lot centroids per tax lot |
+| S4 | New York City Soil Survey (SSURGO, 5 counties: `NY005`, `NY047`, `NY061`, `NY081`, `NY085`) | USDA Natural Resources Conservation Service (NRCS) | Soil Data Access REST API (`sdmdataaccess.sc.egov.usda.gov`) | Pre-urban ground / landfill / marsh / outwash / till beneath standing buildings (Plate 03) |
+| S5 | OEWS May 2025 (MSA 35620), *Union Wages & Hours: Building Trades* (1907–1970), CES (`CES2000000008`), CPI-U (`CPIAUCNS`), ENR Construction Cost Index (1913–2024) | U.S. BLS, St. Louis Fed (FRED / FRASER) & Engineering News-Record | BLS Public Data API v2, FRED CSVs & ENR CCI tables | Construction job roles, modern wage disparity, and 1907–2025 real building cost vs. builder wages (Plate 04) |
 
 ### Citations
 
@@ -56,7 +55,7 @@ All rules live in `scripts/build_data.py`. If you change one, update this sectio
 
 **Running total (Plate 01).** For each year *y*: completed so far = starting stock + all buildings completed by *y*, including ones demolished since; demolished so far = S2 demolitions by *y*; standing = completed − demolished. The 2026 bar equals the S1 count, 868,596. The starting stock is buildings completed before 1880 or with no construction year.
 
-**Modern vs historic.** *Modern* means a construction year of 1945 or later. *Historic* means built before 1945. 1945 is the end of the Second World War and the start of large-scale modernist building in New York. This is a working definition, set by `MODERN_YEAR` in the build script.
+**Modern vs historic.** *Modern* means a construction year of 1961 or later; *historic* means built before 1961. The 1961 Zoning Resolution replaced NYC's 1916 setback rules with Floor Area Ratio (FAR) and plaza bonuses, ushering in sheer modernist towers—and cleanly clears the 1945 and 1960 tax-record rounding spikes. Set by `MODERN_YEAR` in `scripts/build_data.py`.
 
 **Land use.** S1 buildings are joined to S3 through `MAPPLUTO_BBL`, which matches 99.98% of them; 1,261 buildings have no land use. PLUTO's 11 codes are grouped into Residential (1–3), Mixed use (4), Commercial (5), Industrial (6), Institutional (8), Open space (9) and Other (7, 10, 11: transport, parking, vacant).
 
