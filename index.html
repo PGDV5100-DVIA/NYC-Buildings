@@ -3,122 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYC Buildings: a story behind every one</title>
-<meta name="description" content="868,596 buildings stand in New York City. Where they stand, what the land was before them, and who built them.">
-<link rel="stylesheet" href="assets/css/site.css">
+<title>NYC Buildings</title>
+<meta name="description" content="868,596 buildings in New York City: where they stand, what ground lies beneath them, and who built them.">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 </head>
 <body>
 
-<!-- 00 · TITLE -->
-<header class="plate plate-title-sheet">
-  <div class="plate-head"><span class="plate-no">00</span><span class="plate-title">NYC Buildings</span><span class="plate-meta">40.7128° N, 74.0060° W</span></div>
-  <h1>There is a story behind every building in New York</h1>
-  <p class="lede">868,596 buildings stand across the five boroughs in 2026. Each one sits on ground that was something else first, and each was raised by workers whose wages tell a story of their own.</p>
+<!-- OPENING -->
+<header class="sheet sheet-hero">
+  <h1>NYC Buildings</h1>
+  <p class="lede">[Intro placeholder — 1–2 sentences framing the 868,596 buildings standing across New York City in 2026.]</p>
 </header>
 
-<!-- 01 · OVERVIEW: vertical scroll, count -> volume -> lost -> zoom 2026 -->
-<section class="plate" id="plate-overview">
-  <div class="plate-head"><span class="plate-no">01</span><span class="plate-title">Section A–A′ · Accumulation, 1880–2026</span><span class="plate-meta">n = 868,596 standing</span></div>
-  <div class="key">
-    <span><i class="sw" style="background:var(--historic)"></i>Historic, built before 1961</span>
-    <span><i class="sw" style="background:var(--modern)"></i>Modern, built 1961 or later</span>
-    <span><i class="sw" style="background:var(--lost)"></i>Demolished (recorded from 1996)</span>
-  </div>
+<!-- OVERVIEW: 1880–2026 SCROLL -->
+<section class="sheet" id="plate-overview">
   <div class="scrolly">
     <div class="steps">
+      <div class="ov-rail-head">
+        <h2>1880–2026</h2>
+        <div class="key key-stack">
+          <span><i class="sw" style="background:var(--historic)"></i>Built before 1961</span>
+          <span><i class="sw" style="background:var(--modern)"></i>Built 1961 or later</span>
+          <span><i class="sw" style="background:var(--lost)"></i>Demolished (records from 1996)</span>
+        </div>
+      </div>
+
       <div class="step is-active" data-chart="overview" data-step="count">
-        <span class="step-tag">01.1 · COUNT</span>
-        <p>Every bar is one year. Its height is the running total of buildings standing in New York City—reaching <strong>868,596</strong> in 2026.</p>
+        <h3>Count</h3>
+        <p class="step-stat">868,596 buildings standing in 2026</p>
+        <p>Each bar tracks the cumulative total of standing buildings since 1880. Buildings completed in 1961 or later account for 23.3% of the city's stock.</p>
       </div>
       <div class="step" data-chart="overview" data-step="volume">
-        <span class="step-tag">01.2 · VOLUME &amp; THE 1961 LINE</span>
-        <p>Weigh each building by its volume instead—footprint × roof height—and the modern era swells sharply.</p>
-        <p class="caption">We draw the modern cut-off at <strong>1961</strong>: the year NYC's Zoning Resolution replaced 1916 setback rules with Floor Area Ratio and plaza bonuses, ushering in sheer towers (and cleanly clearing earlier 1945/1960 tax-record rounding spikes). Built since 1961, just <strong>22.1%</strong> of buildings hold <strong>39.5%</strong> of total volume.</p>
+        <h3>Volume</h3>
+        <p class="step-stat">85.8B cu ft standing in 2026</p>
+        <p>Measured by footprint times roof height, buildings constructed after the 1961 Zoning Resolution jump from 23.3% of count to 40.3% of total volume—nearly twice the volume per building.</p>
       </div>
       <div class="step" data-chart="overview" data-step="lost">
-        <span class="step-tag">01.3 · DEMOLITIONS</span>
-        <p>Below the baseline hangs what has come down since 1996. In New York, new buildings rarely arrive on empty ground.</p>
+        <h3>Demolitions</h3>
+        <p class="step-stat">43,102 buildings demolished</p>
+        <p>City demolition records begin in 1996, shown below zero in orange—removing 43,102 buildings and 2.38B cu ft of built space over three decades.</p>
       </div>
       <div class="step" data-chart="overview" data-step="zoom">
-        <span class="step-tag">01.4 · ISOLATE 2026</span>
-        <p>Take that final bar—<strong>2026</strong>: the city as it stands today. Next, we unpack that single bar across three architectural plates: where the buildings stand, what ground lies beneath them, and who raised them.</p>
-        <button type="button" class="binder-jump" id="enter-binder">Open Plates 02–04 ↓</button>
+        <h3>2026</h3>
+        <p class="step-stat">868,596 buildings<br>85.8B cu ft</p>
+        <p>Isolating today's skyline lets us unpack where these buildings stand across the five boroughs, what ground lies beneath them, and who built them.</p>
+        <button type="button" class="cta-link" id="enter-binder">Explore 2026 ↓</button>
       </div>
     </div>
     <div class="fig" id="fig-overview"></div>
   </div>
   <details class="data-table" id="table-overview">
-    <summary>Data table · Plate 01 milestones (1880–2026)</summary>
+    <summary>Reference data · 1880–2026</summary>
     <div class="table-wrap"></div>
   </details>
 </section>
 
-<!-- 02–04 · ARCHITECTURAL DRAWING BINDER (click + keyboard controls) -->
-<section class="plate binder-section" id="binder" aria-label="Plates 02 to 04 Architectural Drawing Binder" tabindex="-1">
-  <div class="binder-sheet">
-    <div class="plate-head">
-      <span class="plate-no" id="binder-no">02</span>
-      <span class="plate-title" id="binder-title">Plan · Where they stand, 2026</span>
-      <span class="plate-meta" id="binder-meta">5 boroughs · 868,596 buildings</span>
-    </div>
+<!-- 2026 EXPLORER: ELEVATED TOP FOLDER TABS (Boroughs / Land / Labor) -->
+<section class="sheet explorer-section" id="binder" aria-label="Explore 2026 NYC buildings" tabindex="-1">
+  <!-- Elevated folder tabs sticking out above the sheet -->
+  <nav class="folder-tabs" role="tablist" aria-label="2026 lenses">
+    <button type="button" class="folder-tab is-active" role="tab" aria-selected="true" data-plate="snapshot">
+      <span class="tab-label">Boroughs</span>
+      <span class="tab-sub">Count vs. volume</span>
+    </button>
+    <button type="button" class="folder-tab" role="tab" aria-selected="false" data-plate="landuse">
+      <span class="tab-label">Land</span>
+      <span class="tab-sub">Before vs. today</span>
+    </button>
+    <button type="button" class="folder-tab" role="tab" aria-selected="false" data-plate="labor">
+      <span class="tab-label">Labor</span>
+      <span class="tab-sub">Roles &amp; wages</span>
+    </button>
+  </nav>
 
-    <div class="binder-body">
-      <!-- Left narrative & beat rail (updates per plate & beat) -->
-      <aside class="binder-rail">
-        <div class="binder-eyebrow" id="binder-eyebrow">02.1 · SHARE OF BUILDINGS</div>
-        <h2 class="binder-heading" id="binder-heading">Where NYC's buildings stand</h2>
-        <div class="binder-copy" id="binder-copy"></div>
-        <div class="binder-stat" id="binder-stat"></div>
-        <div class="binder-key key" id="binder-key"></div>
-        <div class="binder-beats" id="binder-beats" role="tablist" aria-label="Plate story beats"></div>
+  <div class="explorer-surface">
+    <div class="explorer-body">
+      <!-- Left rail: section intro + clickable step cards + legend + under-legend notes & expandable methods -->
+      <aside class="explorer-rail">
+        <div class="rail-intro">
+          <h2 id="binder-heading">Boroughs</h2>
+          <p class="rail-summary" id="binder-summary"></p>
+        </div>
+
+        <div class="step-cards" id="binder-beats" role="tablist" aria-label="Section views"></div>
+
+        <div class="binder-foot">
+          <div class="binder-key key" id="binder-key"></div>
+          <p class="binder-meta" id="binder-meta"></p>
+          <details class="rail-details" id="binder-details" hidden>
+            <summary id="binder-details-summary"></summary>
+            <div class="rail-details-body" id="binder-details-body"></div>
+          </details>
+        </div>
       </aside>
 
-      <!-- Right chart stage: each plate has its own dedicated panel -->
+      <!-- Right chart stage -->
       <div class="binder-stage">
         <div class="binder-panel is-active" data-plate="snapshot" id="fig-snapshot"></div>
         <div class="binder-panel" data-plate="landuse" id="fig-landuse"></div>
         <div class="binder-panel" data-plate="labor" id="fig-labor"></div>
       </div>
     </div>
-
-    <!-- Persistent architectural title block -->
-    <nav class="title-block" aria-label="Drawing binder navigation">
-      <div class="tb-tabs" role="tablist" aria-label="Plates 02 to 04">
-        <button type="button" class="tb-tab is-active" role="tab" aria-selected="true" data-plate="snapshot">
-          <span class="num">02</span> Physical · Boroughs
-        </button>
-        <button type="button" class="tb-tab" role="tab" aria-selected="false" data-plate="landuse">
-          <span class="num">03</span> Historical · Beneath the City
-        </button>
-        <button type="button" class="tb-tab" role="tab" aria-selected="false" data-plate="labor">
-          <span class="num">04</span> Social · Who Raised Them
-        </button>
-      </div>
-      <div class="tb-nav">
-        <span class="tb-progress num" id="tb-progress">1 / 7</span>
-        <button type="button" class="tb-btn" id="tb-prev" aria-label="Previous beat">← Prev</button>
-        <button type="button" class="tb-btn tb-btn-next" id="tb-next" aria-label="Next beat">Next →</button>
-        <span class="tb-hint">← → keys</span>
-      </div>
-    </nav>
   </div>
 
   <details class="data-table" id="table-binder">
-    <summary id="table-binder-summary">Data table · Plate 02</summary>
+    <summary id="table-binder-summary">Reference data</summary>
     <div class="table-wrap" id="table-binder-wrap"></div>
   </details>
 </section>
 
-<!-- CLOSING SYNTHESIS & NOTES -->
-<footer class="plate" id="notes">
-  <div class="closing-line">
-    <p class="lede">868,596 buildings—unevenly stacked across five boroughs, anchored in ground that was once farmland, marsh, or water, and raised by generations of builders. There is a story behind every building in New York.</p>
-  </div>
-  <div class="plate-head"><span class="plate-no">N</span><span class="plate-title">Notes, sources, methods</span><span class="plate-meta">NYC Buildings · 2026</span></div>
-  <p class="caption"><strong>Data:</strong> NYC Office of Technology &amp; Innovation (Building Footprints &amp; Building Historic); NYC Department of City Planning (PLUTO); USDA Natural Resources Conservation Service (NYC Soil Survey, SSURGO 5-county survey); U.S. Bureau of Labor Statistics (OEWS MSA 35620; <em>Union Wages &amp; Hours: Building Trades</em> 1907–1979 via FRASER; CES &amp; CPI-U via FRED). Full citations, assumptions, and build rules live in the <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">project README</a>.</p>
+<!-- NOTES -->
+<footer class="sheet sheet-footer" id="notes">
+  <p class="lede closing-placeholder">[Closing takeaway placeholder.]</p>
+  <p class="caption"><strong>Sources:</strong> NYC OTI Building Footprints &amp; Historic; NYC DCP PLUTO; USDA NRCS NYC Soil Survey (SSURGO); U.S. BLS OEWS May 2025 (MSA 35620) &amp; Building Trades (1907–1970); FRED CPI-U, CES, PPI Construction Materials &amp; NBER Building Materials; ENR Construction Cost Index. <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">Methods &amp; citations</a>.</p>
 </footer>
 
 <div class="tip" role="tooltip"></div>
-<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/main.js?v=10"></script>
 </body>
 </html>

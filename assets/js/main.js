@@ -1,9 +1,10 @@
-// Loads datasets, wires Plate 01 scrollytelling and the Plates 02–04 Architectural Drawing Binder.
+// Loads datasets, wires Plate 01 scroll and the 2026 tabbed explorer (Boroughs / Land / Labor).
+// Each tab is an independent section: its Prev/Next controls and step cards stop at that tab's bounds.
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { overview } from "./chapters/overview.js";
-import { snapshot } from "./chapters/snapshot.js";
-import { landUse } from "./chapters/landuse.js";
-import { labor } from "./chapters/labor.js";
+import { overview } from "./chapters/overview.js?v=9";
+import { snapshot } from "./chapters/snapshot.js?v=8";
+import { landUse } from "./chapters/landuse.js?v=8";
+import { labor } from "./chapters/labor.js?v=10";
 
 const tipEl = document.querySelector(".tip");
 const tip = {
@@ -29,7 +30,7 @@ const [ov, snap, lu, lab] = await Promise.all([
   safeJson("data/labor.json"),
 ]);
 
-// ---- Plate 01: vertical scroll ----
+// ---- Overview scroll (1880–2026) ----
 const ovChart = overview(
   document.querySelector("#fig-overview"),
   ov,
@@ -46,110 +47,131 @@ const io = new IntersectionObserver(entries => {
 }, { rootMargin: "-45% 0px -45% 0px" });
 document.querySelectorAll(".step").forEach(s => io.observe(s));
 
-// ---- Plates 02–04: Architectural Drawing Binder ----
-const PLATES = [
-  {
+// ---- 2026 Tabbed Explorer: independent sections ----
+const KEY_TIPS = {
+  "const-labor": `<b>Construction labor (All trades · BLS SOC 47-0000)</b><br>` +
+    `<span class="tip-desc">Combined hourly wages across all construction and extraction trades: electricians, carpenters, plumbers, masons, ironworkers, equipment operators, painters, roofers, concrete finishers, laborers, and site supervisors.</span>`,
+};
+
+const LAND_DETAILS = {
+  summary: "About the 4 ground types",
+  html: `
+    <p><strong>Upland Till &amp; Bedrock</strong> — Glacial hills, ridges, and Manhattan schist (Upper Manhattan, the Bronx hills, and Staten Island's upland ridges).</p>
+    <p><strong>Outwash Plains (Farmland)</strong> — Flat, sandy glacial plains that held 19th-century market farms across Brooklyn and Queens (e.g., Flatbush, Jamaica).</p>
+    <p><strong>Landfill &amp; Made Land</strong> — Reclaimed shorelines, rubble fill, coal ash, and dredge spoils (Lower Manhattan's filled slips, Battery Park City, waterfront yards).</p>
+    <p><strong>Filled Marsh &amp; Wetland</strong> — Former tidal marshes, estuaries, swamps, and coastal meadows filled for urban development (Flushing, Jamaica Bay edges, Hunts Point).</p>
+  `,
+};
+
+const LABOR_METHODS = {
+  summary: "Methods & data sources",
+  html: `
+    <p><strong>Why separate panels in real 2026$?</strong> Building costs ($), hourly wages ($/hr), and material price indexes use different native units. Stacking them on one shared timeline in their own inflation-adjusted units (via BLS CPI-U) avoids forcing an arbitrary crossover year.</p>
+    <p><strong>All building costs (ENR CCI):</strong> Engineering News-Record's 20-city index prices a fixed basket of 200 hrs union labor (including fringe) plus structural steel, Portland cement, and lumber (1913 = $100 nominal), converted to 2026 dollars via CPI-U.</p>
+    <p><strong>Construction labor:</strong> All construction &amp; extraction trades (BLS SOC 47-0000: electricians, carpenters, plumbers, masons, ironworkers, equipment operators, painters, roofers, finishers, laborers, and supervisors). Base hourly wages only (excluding union fringe) from BLS Building Trades (1907–1970), FRED CES (1990–2010), and BLS OEWS NYC Metro (2025), adjusted to 2026$/hr.</p>
+    <p><strong>Material costs:</strong> BLS Producer Price Index for Construction Materials (FRED <code>WPUSI012011</code>, 1947–2025) spliced at the 1947–1951 overlap with NBER/BLS Wholesale Building Materials (<code>M0468AUSM336NNBR</code>, 1907–1951), adjusted for CPI-U inflation and shown as a percentage of 2025 real material prices.</p>
+  `,
+};
+
+const SECTIONS = {
+  snapshot: {
     id: "snapshot",
-    no: "02",
-    title: "Plan · Where they stand, 2026",
-    meta: "5 boroughs · 868,596 buildings",
-    key: [
-      { label: "Manhattan", color: "var(--boro-mn)" },
-      { label: "Brooklyn", color: "var(--boro-bk)" },
-      { label: "Queens", color: "var(--boro-qn)" },
-      { label: "Bronx", color: "var(--boro-bx)" },
-      { label: "Staten Island", color: "var(--boro-si)" },
-    ],
+    title: "Boroughs",
+    summary: "How NYC's 868,596 standing buildings—and their total volume—distribute across the five boroughs.",
+    keyClass: "key-rows",
+    keyHtml: `
+      <div class="key-row">
+        <span><i class="sw" style="background:var(--boro-mn)"></i>Manhattan</span>
+        <span><i class="sw" style="background:var(--boro-bk)"></i>Brooklyn</span>
+        <span><i class="sw" style="background:var(--boro-qn)"></i>Queens</span>
+      </div>
+      <div class="key-row">
+        <span><i class="sw" style="background:var(--boro-bx)"></i>Bronx</span>
+        <span><i class="sw" style="background:var(--boro-si)"></i>Staten Island</span>
+      </div>
+    `,
     beats: [
       {
         id: "count",
-        eyebrow: "02.1 · SHARE OF BUILDINGS",
-        label: "Share of buildings (count)",
-        heading: "By count, the outer boroughs dominate",
-        copy: "<p>Split the 2026 bar into 100 equal architectural units—one mark per 1% of NYC's buildings—and rank the five boroughs by count.</p><p><strong>Queens (#1)</strong> holds 38.5% of the city's buildings and <strong>Brooklyn (#2)</strong> holds 31.7%. Together, the two outer boroughs account for seven in ten structures, while <strong>Manhattan sits last (#5)</strong> at just 5.1%.</p>",
-        stat: { v: "38.5%", l: "of New York's buildings stand in Queens—nearly eight times Manhattan's count (5.1%)." },
+        title: "Share of buildings",
+        note: "Queens (38.5%) and Brooklyn (31.7%) hold over two-thirds of NYC's standing buildings, while Manhattan accounts for 5.1%.",
+        meta: "",
       },
       {
         id: "volume",
-        eyebrow: "02.2 · SHARE OF VOLUME (RANK FLIP)",
-        label: "Count vs. volume rank flip",
-        heading: "Weighed by volume, the city turns upside down",
-        copy: "<p>Place each borough's share of total building volume (footprint × roof height) beside its share of count and the rankings invert.</p><p><strong>Manhattan leaps from #5 to #1</strong>, swelling from 5.1% of buildings to <strong>33.8%</strong> of total built volume—while <strong>Queens drops from #1 to #3</strong> (22.9%) and Staten Island falls from #3 to #5 (6.2%).</p>",
-        stat: { v: "5.1% → 33.8%", l: "Manhattan jumps four places (#5 → #1): one-twentieth of the buildings, one-third of the volume." },
+        title: "Count vs. volume",
+        note: "Measured by volume, Manhattan jumps from 5.1% of buildings to 33.8% of total space, while Queens drops from 38.5% to 22.9%.",
+        meta: "",
       },
     ],
   },
-  {
+  landuse: {
     id: "landuse",
-    no: "03",
-    title: "Section B–B′ · What the land was before",
-    meta: "USDA NYC Soil Survey × PLUTO 2026",
-    key: [
-      { label: "Residential", color: "var(--lu-residential)" },
-      { label: "Mixed use", color: "var(--lu-mixed)" },
-      { label: "Commercial", color: "var(--lu-commercial)" },
-      { label: "Institutional", color: "var(--lu-institutional)" },
-      { label: "Industrial & Other", color: "var(--lu-industrial)" },
-    ],
+    title: "Land",
+    summary: "What pre-urban terrain lay beneath NYC's buildings and how that ground is used today.",
+    details: LAND_DETAILS,
     beats: [
       {
         id: "ground",
-        eyebrow: "03.1 · PRE-URBAN GROUND",
-        label: "Pre-urban ground beneath NYC",
-        heading: "What stood here before the buildings",
-        copy: "<p>Rather than comparing two recent zoning snapshots where 90% of lots never changed, we spatially join <strong>867,412</strong> standing NYC buildings (99.9% match) to the <strong>USDA NRCS NYC Soil Survey</strong>.</p><p>More than a quarter of New York's entire built volume (<strong>26.0%</strong>) rests on <strong>artificial landfill (21.1%)</strong> or <strong>filled coastal marshes (4.9%)</strong>—while nearly a third of its buildings (<strong>31.6%</strong>) cover the former farmland outwash plains of Brooklyn and Queens.</p>",
-        stat: { v: "26.0%", l: "of NYC's standing building volume (22.2B cu ft across 111,750 buildings) sits on artificial landfill or filled marsh." },
+        title: "Pre-urban ground",
+        note: "Over half of NYC's building volume rests on upland glacial till and bedrock (59.1%), while 26.0% stands on landfill or filled marsh.",
+        keyHtml: `
+          <span><i class="sw" style="background:#8A7E72"></i>Upland Till &amp; Bedrock</span>
+          <span><i class="sw" style="background:#B59C78"></i>Outwash Plains</span>
+          <span><i class="sw" style="background:#6D7A82"></i>Landfill &amp; Made Land</span>
+          <span><i class="sw" style="background:#6D857B"></i>Filled Marsh</span>
+        `,
+        meta: "867,412 buildings matched to USDA NRCS NYC Soil Survey polygons (SSURGO).",
       },
       {
         id: "icicle",
-        eyebrow: "03.2 · GROUND → 2026 LAND USE",
-        label: "Icicle: pre-urban ground → 2026 land use",
-        heading: "Farms became homes; landfill became towers",
-        copy: "<p>Unfold each ground stratum horizontally into <strong>2026 PLUTO land use</strong> (fixed top-to-bottom order so categories never jump). Former <strong>outwash farmland</strong> turned <strong>74.3% residential</strong>; <strong>landfill</strong> is 45.2% commercial and mixed use; <strong>filled marshes</strong> are 43.4% industrial and infrastructure.</p><p class=\"caption\">Click any stratum to zoom it to full height; hover any band for exact volume, building count, and peak construction decade.</p>",
-        stat: { v: "74.3% vs 43.4%", l: "Outwash farmland became 74.3% residential; filled marshes became 43.4% industrial & infrastructure." },
+        title: "Ground → 2026 land use",
+        note: "Former farmland became 74.3% residential; landfill became 45.2% commercial and mixed use; filled marshes became 43.4% industrial and other.",
+        keyHtml: `
+          <span><i class="sw" style="background:var(--lu-residential)"></i>Residential</span>
+          <span><i class="sw" style="background:var(--lu-mixed)"></i>Mixed use</span>
+          <span><i class="sw" style="background:var(--lu-commercial)"></i>Commercial</span>
+          <span><i class="sw" style="background:var(--lu-institutional)"></i>Institutional</span>
+          <span><i class="sw" style="background:var(--lu-industrial)"></i>Industrial &amp; Other</span>
+        `,
+        meta: "USDA NRCS Soil Survey × 2026 PLUTO. Click any ground layer to zoom.",
       },
     ],
   },
-  {
+  labor: {
     id: "labor",
-    no: "04",
-    title: "Elevation · Who raised them",
-    meta: "BLS OEWS May 2025 × Building Trades 1907–1970",
-    key: [],
+    title: "Labor",
+    summary: "Who builds New York City today, how pay divides across roles, and how wages compare with building costs since 1907.",
     beats: [
       {
         id: "roles",
-        eyebrow: "04.1 · MODERN BUILDING WORKFORCE (2025)",
-        label: "Job roles building NYC today",
-        heading: "Who makes up the workforce behind the skyline",
-        copy: "<p>From laborers and carpenters to electricians, architects, and construction managers, we group <strong>295,200</strong> NYC metro building-delivery workers (<strong>BLS OEWS May 2025</strong>, MSA 35620) into nine core role groups.</p><div class=\"binder-spec\"><div class=\"binder-spec-k\">+ Assumptions &amp; Scope</div>Data is a single-year 2025 snapshot for MSA 35620 (NY–NJ–PA), used as a proportional proxy for NYC's building labor mix. Wages reflect BLS base median pay—excluding union fringe/pension funds and informal cash labor.</div>",
-        stat: { v: "295,200", l: "mapped building-delivery workers across 9 role groups in the NYC metro (BLS OEWS May 2025)." },
+        title: "Workforce by role (2025)",
+        note: "295,200 NYC metro construction workers across nine role groups, ordered top to bottom by median wage (highest to lowest) to connect into the wage view.",
+        keyHtml: "",
+        meta: "1 tile ≈ 2,952 workers · BLS OEWS May 2025 (NYC Metro MSA 35620). Base wages only, excluding union fringe & cash labor.",
       },
       {
         id: "wages",
-        eyebrow: "04.2 · WAGE DISPARITY (BLS OEWS MAY 2025)",
-        label: "Wage disparity: workers vs. total pay",
-        heading: "Who does the work vs. where the pay goes",
-        copy: "<p>Using the exact same <strong>2025 BLS OEWS</strong> workforce on the left, multiply each role's headcount by its median annual wage to unfold <strong>share of total payroll ($24.7B)</strong> on the right—shaded on a continuous scale from lowest to highest median pay.</p><p>Construction laborers make up <strong>17.2%</strong> of workers yet receive <strong>12.6%</strong> of pay ($61k); construction managers are <strong>4.1%</strong> of workers yet draw <strong>7.7%</strong> ($158k).</p>",
-        stat: { v: "2.58×", l: "median pay gap between construction managers ($158,000) and construction laborers ($61,270) in 2025." },
-        keyHtml: `<div class="wage-grad-legend"><div class="wage-grad-bar"></div><div class="wage-grad-ticks"><span>$61k · lowest median</span><span>$158k · highest</span></div></div>`,
+        title: "Workers vs. wage portion (2025)",
+        note: "Laborers are 17.2% of workers but earn 12.6% of total wages ($61k median); construction managers are 4.1% of workers and 7.7% of wages ($158k).",
+        keyHtml: `<div class="wage-grad-legend"><div class="wage-grad-label">Median annual wage (ordered top → bottom)</div><div class="wage-grad-bar"></div><div class="wage-grad-ticks"><span>$61k</span><span style="left:19.4%">$80k</span><span style="left:42.1%">$102k</span><span>$158k</span></div></div>`,
+        meta: "Wage portion modeled as workers × median annual wage · BLS OEWS May 2025, MSA 35620.",
       },
       {
         id: "history",
-        eyebrow: "04.3 · BUILDING COST VS. BUILDER WAGES (1907–2025)",
-        label: "Building cost vs. builder wages (1907–2025)",
-        heading: "Building costs kept climbing—builder wages didn't",
-        copy: "<p>Indexing both the <strong>ENR Construction Cost Index (1913–2024)</strong> and official <strong>BLS building-trade wages (1907–2025)</strong> to <strong>1970 = 100</strong> in real 2026 dollars puts building erection cost and worker pay on one honest scale—aligned above NYC's decade-by-decade building boom.</p><p>For sixty years they climbed together. After 1970, they split: real building cost rose another <strong>+22%</strong> (4.3× 1913), while real carpenter and electrician wages fell <strong>−33%</strong>.</p>",
-        stat: { v: "+22% vs −33%", l: "Since 1970, real building erection cost rose +22% while real carpenter & electrician wages fell −33%." },
-        keyHtml: `<span><i class="sw" style="background:#C85A32"></i>Real building cost (ENR CCI)</span><span><i class="sw" style="background:#1C3144"></i>Electricians</span><span><i class="sw" style="background:#3E5F7A"></i>Carpenters</span><span><i class="sw" style="background:#6E90A8"></i>Laborers</span>`,
+        title: "Building cost vs. labor & materials (1907–2025)",
+        note: "In real 2026 dollars, total building costs climbed steadily to $14.4k (4.3× 1913) and material prices stayed near a flat band, while real hourly construction wages peaked at $53/hr in 1970 and fell to $38/hr.",
+        keyHtml: `
+          <span><i class="sw-line" style="color:#C85A32"></i>All building costs (ENR)</span>
+          <span class="key-tip" data-key-tip="const-labor" tabindex="0"><i class="sw-line" style="color:#3E5F7A"></i>Construction labor (all trades)</span>
+          <span><i class="sw-line" style="color:#8A7E72"></i>Material costs (BLS PPI)</span>
+        `,
+        meta: "",
+        details: LABOR_METHODS,
       },
     ],
   },
-];
-
-// Flatten all binder beats into a linear sequence for Prev/Next & arrow keys
-const TIMELINE = PLATES.flatMap((p, pi) => p.beats.map((b, bi) => ({ pi, bi, plate: p, beat: b })));
-let cursor = 0;
+};
 
 const binderCharts = {
   snapshot: snapshot(document.querySelector("#fig-snapshot"), snap, tip),
@@ -157,107 +179,132 @@ const binderCharts = {
   labor: labor(document.querySelector("#fig-labor"), lab, tip),
 };
 
+// Track each section's own independent beat index
+const beatState = { snapshot: 0, landuse: 0, labor: 0 };
+let activeSection = "snapshot";
+
 const els = {
-  no: document.querySelector("#binder-no"),
-  title: document.querySelector("#binder-title"),
-  meta: document.querySelector("#binder-meta"),
-  eyebrow: document.querySelector("#binder-eyebrow"),
   heading: document.querySelector("#binder-heading"),
-  copy: document.querySelector("#binder-copy"),
-  stat: document.querySelector("#binder-stat"),
-  key: document.querySelector("#binder-key"),
+  summary: document.querySelector("#binder-summary"),
   beats: document.querySelector("#binder-beats"),
-  progress: document.querySelector("#tb-progress"),
-  prev: document.querySelector("#tb-prev"),
-  next: document.querySelector("#tb-next"),
+  key: document.querySelector("#binder-key"),
+  meta: document.querySelector("#binder-meta"),
+  details: document.querySelector("#binder-details"),
+  detailsSummary: document.querySelector("#binder-details-summary"),
+  detailsBody: document.querySelector("#binder-details-body"),
   tableSummary: document.querySelector("#table-binder-summary"),
   tableWrap: document.querySelector("#table-binder-wrap"),
 };
 
-function renderBinder(idx, animateFromBar = false) {
-  cursor = Math.max(0, Math.min(TIMELINE.length - 1, idx));
-  const { plate, beat, bi } = TIMELINE[cursor];
+function renderSection(sectionId, beatIdx = beatState[sectionId], animateFromBar = false) {
+  const prevSec = activeSection;
+  activeSection = sectionId;
+  const sec = SECTIONS[sectionId];
+  const clamped = Math.max(0, Math.min(sec.beats.length - 1, beatIdx));
+  beatState[sectionId] = clamped;
+  const beat = sec.beats[clamped];
 
-  els.no.textContent = plate.no;
-  els.title.textContent = plate.title;
-  els.meta.textContent = plate.meta;
-  els.eyebrow.textContent = beat.eyebrow;
-  els.heading.textContent = beat.heading;
-  els.copy.innerHTML = beat.copy;
-  els.stat.innerHTML = beat.stat
-    ? `<div class="stat-v">${beat.stat.v}</div><div class="stat-l">${beat.stat.l}</div>`
-    : "";
-  els.key.innerHTML = beat.keyHtml
-    ? beat.keyHtml
-    : plate.key.map(k => `<span><i class="sw" style="background:${k.color}"></i>${k.label}</span>`).join("");
+  els.heading.textContent = sec.title;
+  els.summary.textContent = sec.summary;
 
-  els.beats.innerHTML = plate.beats.map((b, i) => {
-    const targetIdx = TIMELINE.findIndex(t => t.plate.id === plate.id && t.bi === i);
-    return `<button type="button" class="beat-pill${i === bi ? " is-active" : ""}" data-idx="${targetIdx}" role="tab" aria-selected="${i === bi}"><span class="beat-dot"></span><span>${b.label}</span></button>`;
-  }).join("");
-  els.beats.querySelectorAll(".beat-pill").forEach(btn =>
-    btn.addEventListener("click", () => renderBinder(Number(btn.dataset.idx)))
+  // Render clickable step cards
+  els.beats.innerHTML = sec.beats.map((b, i) => `
+    <button type="button" class="step-card${i === clamped ? " is-active" : ""}" data-bi="${i}" role="tab" aria-selected="${i === clamped}">
+      <div class="step-card-head">
+        <span class="step-card-title">${b.title}</span>
+      </div>
+      <div class="step-card-body">${b.note}</div>
+    </button>
+  `).join("");
+  els.beats.querySelectorAll(".step-card").forEach(btn =>
+    btn.addEventListener("click", () => renderSection(sectionId, Number(btn.dataset.bi)))
   );
 
-  // Toggle active plate tab & panel
-  document.querySelectorAll(".tb-tab").forEach(tab => {
-    const active = tab.dataset.plate === plate.id;
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
+  // Legend
+  const keyHtml = beat.keyHtml !== undefined ? beat.keyHtml : (sec.keyHtml || "");
+  els.key.className = `binder-key key${sec.keyClass && beat.keyHtml === undefined ? " " + sec.keyClass : ""}`;
+  els.key.innerHTML = keyHtml;
+  els.key.querySelectorAll("[data-key-tip]").forEach(el => {
+    const html = KEY_TIPS[el.dataset.keyTip];
+    if (!html) return;
+    el.addEventListener("pointerenter", e => tip.show(e, html));
+    el.addEventListener("pointermove", e => tip.show(e, html));
+    el.addEventListener("pointerleave", tip.hide);
+    el.addEventListener("focus", () => {
+      const r = el.getBoundingClientRect();
+      tip.show({ clientX: r.right, clientY: r.top }, html);
+    });
+    el.addEventListener("blur", tip.hide);
+  });
+
+  // Under-legend extra info & expandable methods / categories
+  els.meta.textContent = beat.meta || "";
+  const det = beat.details || sec.details || null;
+  if (det) {
+    if (els.detailsSummary.textContent !== det.summary) {
+      els.details.open = false;
+      els.detailsSummary.textContent = det.summary;
+      els.detailsBody.innerHTML = det.html;
+    }
+    els.details.hidden = false;
+  } else {
+    els.details.open = false;
+    els.details.hidden = true;
+  }
+
+  // Active folder tab & chart panel
+  document.querySelectorAll(".folder-tab").forEach(tab => {
+    const on = tab.dataset.plate === sectionId;
+    tab.classList.toggle("is-active", on);
+    tab.setAttribute("aria-selected", String(on));
   });
   document.querySelectorAll(".binder-panel").forEach(panel => {
-    panel.classList.toggle("is-active", panel.dataset.plate === plate.id);
+    panel.classList.toggle("is-active", panel.dataset.plate === sectionId);
   });
 
-  els.progress.textContent = `${cursor + 1} / ${TIMELINE.length}`;
-  els.prev.disabled = cursor === 0;
-  els.next.disabled = cursor === TIMELINE.length - 1;
-  els.tableSummary.textContent = `Data table · Plate ${plate.no} (${plate.title.split("·")[1]?.trim() || plate.id})`;
-
-  const chart = binderCharts[plate.id];
+  // Reference table
+  els.tableSummary.textContent = `Reference data · ${sec.title}`;
+  const chart = binderCharts[sectionId];
   if (chart) {
-    chart.step(beat.id, { fromBar: animateFromBar });
-    if (chart.tableHtml) els.tableWrap.innerHTML = chart.tableHtml();
-    else els.tableWrap.innerHTML = `<p class="caption">Table available once data for Plate ${plate.no} is built.</p>`;
+    chart.step(beat.id, { fromBar: animateFromBar, tabSwitch: prevSec !== sectionId });
+    els.tableWrap.innerHTML = chart.tableHtml ? chart.tableHtml() : "";
   }
   tip.hide();
 }
 
-// Wire bottom title-block tabs & buttons
-document.querySelectorAll(".tb-tab").forEach(tab => {
+// Top elevated folder tabs
+document.querySelectorAll(".folder-tab").forEach(tab => {
   tab.addEventListener("click", () => {
-    const idx = TIMELINE.findIndex(t => t.plate.id === tab.dataset.plate);
-    if (idx >= 0) renderBinder(idx);
+    enteredOnce = true;
+    renderSection(tab.dataset.plate, beatState[tab.dataset.plate]);
   });
 });
-els.prev.addEventListener("click", () => renderBinder(cursor - 1));
-els.next.addEventListener("click", () => renderBinder(cursor + 1));
 
-// Smooth hand-off from Plate 01's 2026 bar into Plate 02
+// Smooth hand-off from 2026 bar into Boroughs
 const binderEl = document.querySelector("#binder");
+let enteredOnce = false;
 document.querySelector("#enter-binder")?.addEventListener("click", () => {
+  enteredOnce = true;
   binderEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  renderBinder(0, true);
+  renderSection("snapshot", 0, true);
 });
 
-let enteredBinderOnce = false;
 new IntersectionObserver(entries => {
   for (const e of entries) {
-    if (e.isIntersecting && !enteredBinderOnce) {
-      enteredBinderOnce = true;
-      renderBinder(0, true);
+    if (e.isIntersecting && !enteredOnce) {
+      enteredOnce = true;
+      renderSection("snapshot", 0, true);
     }
   }
-}, { threshold: 0.35 }).observe(binderEl);
+}, { threshold: 0.3 }).observe(binderEl);
 
-// Keyboard navigation (ArrowLeft / ArrowRight when binder is near viewport)
+// Keyboard arrows step within the active section (stops at section bounds)
 window.addEventListener("keydown", e => {
   if (e.target.matches("input, textarea, select")) return;
   const r = binderEl.getBoundingClientRect();
-  const inView = r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25;
-  if (!inView) return;
-  if (e.key === "ArrowRight") { e.preventDefault(); renderBinder(cursor + 1); }
-  else if (e.key === "ArrowLeft") { e.preventDefault(); renderBinder(cursor - 1); }
+  if (!(r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25)) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); renderSection(activeSection, beatState[activeSection] + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); renderSection(activeSection, beatState[activeSection] - 1); }
 });
 
-renderBinder(0, false);
+renderSection("snapshot", 0, false);

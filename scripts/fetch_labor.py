@@ -31,6 +31,8 @@ RAW.mkdir(parents=True, exist_ok=True)
 BLS_API = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 FRED_CPI = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS"
 FRED_CES = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES2000000008"
+FRED_PPI_MAT = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WPUSI012011"
+FRED_NBER_MAT = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0468AUSM336NNBR"
 
 # Core NYC building-delivery occupations (SOC 6-digit without hyphen)
 OCCS = [
@@ -127,4 +129,7 @@ if __name__ == "__main__":
     (RAW / "fred_cpi.csv").write_bytes(fetch_url(FRED_CPI))
     print("Fetching FRED BLS Construction Hourly Earnings (1947-present)...")
     (RAW / "fred_ces_const.csv").write_bytes(fetch_url(FRED_CES))
+    print("Fetching FRED BLS PPI Construction Materials (1947-present) & NBER Building Materials (1890-1951)...")
+    (RAW / "fred_ppi_materials.csv").write_bytes(fetch_url(FRED_PPI_MAT))
+    (RAW / "fred_nber_materials.csv").write_bytes(fetch_url(FRED_NBER_MAT))
     print("Done.")

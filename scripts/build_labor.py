@@ -31,6 +31,8 @@ def main():
     by_soc = {r["soc"]: r for r in oews["rows"] if r.get("emp") and r.get("a_median")}
     cpi = annual_avg_csv(RAW / "fred_cpi.csv")
     ces = annual_avg_csv(RAW / "fred_ces_const.csv")
+    ppi_mat = annual_avg_csv(RAW / "fred_ppi_materials.csv")
+    nber_mat = annual_avg_csv(RAW / "fred_nber_materials.csv")
     ov = json.loads((OUT / "overview.json").read_text())
 
     # Latest full CPI anchor (2026 YTD average from FRED CPIAUCNS)
@@ -196,15 +198,42 @@ def main():
     enr_real_1970 = 1381.0 * (cpi_now / cpi[1970])
     enr_series = []
     for yr, nom_cci in ENR_RAW:
-        real_cci = nom_cci * (cpi_now / cpi[yr])
+        cpi_factor = cpi_now / cpi[yr]
+        real_cci = nom_cci * cpi_factor
         enr_series.append({
             "year": yr,
             "nominalCCI": round(nom_cci, 1),
+            "cpiFactor": round(cpi_factor, 2),
+            "real2026CCI": round(real_cci, 1),
             "realIndex1970": round((real_cci / enr_real_1970) * 100, 1),
             "realMultiple1913": round(real_cci / (100.0 * (cpi_now / cpi[1913])), 2),
         })
 
-    # Attach 1970=100 real index to each trade in history so wages & ENR cost share ONE honest y-axis
+    # ---- Official Material Costs (1907-2025): BLS PPI Construction Materials (WPUSI012011, 1947-2025)
+    # spliced at the 1947-1951 overlap with NBER/BLS Wholesale Building Materials (M0468AUSM336NNBR, 1890-1951) ----
+    overlap_years = [y for y in range(1947, 1952) if y in ppi_mat and y in nber_mat]
+    splice_ratio = sum(ppi_mat[y] / nber_mat[y] for y in overlap_years) / len(overlap_years)
+    mat_real_1970 = ppi_mat[1970] * (cpi_now / cpi[1970])
+    MAT_YEARS = [1907, 1920, 1940, 1960, 1970, 1990, 2010, 2025]
+    materials_series = []
+    for yr in MAT_YEARS:
+        if yr in ppi_mat:
+            nom_ppi = ppi_mat[yr]
+            src = "BLS PPI Construction Materials (FRED WPUSI012011, 1982=100)"
+        else:
+            nom_ppi = nber_mat[yr] * splice_ratio
+            src = "NBER/BLS Wholesale Building Materials (FRED M0468AUSM336NNBR), spliced to 1982=100"
+        cpi_factor = cpi_now / cpi[yr]
+        real_ppi = nom_ppi * cpi_factor
+        materials_series.append({
+            "year": yr,
+            "nominalPPI": round(nom_ppi, 1),
+            "cpiFactor": round(cpi_factor, 2),
+            "realIndex1970": round((real_ppi / mat_real_1970) * 100, 1),
+            "source": src,
+        })
+
+    # Attach 1970=100 real index to each trade in history so wages, materials & ENR cost share ONE y-axis
     base1970 = next(h for h in history if h["year"] == 1970)["trades"]
     for h in history:
         for tr, vals in h["trades"].items():
@@ -222,6 +251,7 @@ def main():
         "historyTrades": ["Electricians", "Carpenters", "All Construction", "Laborers"],
         "history": history,
         "enrCost": enr_series,
+        "materialsCost": materials_series,
         "decades": decades_out,
         "assumptions": [
             f"MSA 35620 ({oews['areaTitle']}) serves as the proportional proxy for the labor mix constructing NYC's buildings.",

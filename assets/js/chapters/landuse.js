@@ -13,10 +13,10 @@ const COLS = 5;
 const ROWS = 20;
 
 const GROUND_STYLE = {
-  "Upland Till & Bedrock":     { fill: "#8A7E72", text: "#FAF8F4" },
-  "Outwash Plains (Farmland)": { fill: "#B59C78", text: "#1C1B19" },
-  "Landfill & Made Land":      { fill: "#6D7A82", text: "#FAF8F4" },
-  "Filled Marsh & Wetland":    { fill: "#6D857B", text: "#FAF8F4" },
+  "Upland Till & Bedrock":     { fill: "#8A7E72", text: "#FAF8F4", icicleLabel: "Upland Till & Bedrock", compactLabel: "Upland Till", desc: "Glacial hills, ridges, and exposed Manhattan schist (Upper Manhattan, Bronx hills, Staten Island ridges)." },
+  "Outwash Plains (Farmland)": { fill: "#B59C78", text: "#1C1B19", icicleLabel: "Outwash Plains",        compactLabel: "Outwash Plains", desc: "Flat, sandy glacial plains of 19th-century Brooklyn and Queens market farms (e.g., Flatbush, Jamaica)." },
+  "Landfill & Made Land":      { fill: "#6D7A82", text: "#FAF8F4", icicleLabel: "Landfill & Made Land",  compactLabel: "Landfill", desc: "Reclaimed shorelines, rubble fill, coal ash, and dredge spoils (Lower Manhattan slips, Battery Park City)." },
+  "Filled Marsh & Wetland":    { fill: "#6D857B", text: "#FAF8F4", icicleLabel: "Filled Marsh & Wetland", compactLabel: "Filled Marsh", desc: "Former tidal marshes, estuaries, swamps, and coastal meadows filled for development (Flushing, Jamaica Bay)." },
 };
 
 const LU_COLOR = {
@@ -61,7 +61,6 @@ export function landUse(el, D, tip) {
   }
 
   const grounds = allocate100(D.grounds, "volShare");
-  const decades = D.decades;
 
   const root = d3.select(el);
   const resetBtn = root.append("button")
@@ -75,64 +74,57 @@ export function landUse(el, D, tip) {
     .attr("aria-label", "Pre-urban ground beneath New York City buildings morphed into a 2-level 2026 PLUTO land-use icicle.");
   const g = svg.append("g");
   const gFrame = g.append("g").attr("class", "lu-frame");
-  const gLevel1 = g.append("g").attr("class", "lu-level1");     // Shared continuous Level-1 ground blocks!
-  const gWindows = g.append("g").attr("class", "lu-windows");   // 100-window overlay on Level-1 (fades out into solid icicle)
+  const gLevel1 = g.append("g").attr("class", "lu-level1");     // Shared continuous Level-1 ground blocks
+  const gWindows = g.append("g").attr("class", "lu-windows");   // 100-tile overlay on Level-1 (fades into solid icicle)
   const gLevel2 = g.append("g").attr("class", "lu-level2");     // Level-2 2026 land-use extrusion
   const gLabels = g.append("g").attr("class", "lu-labels");     // Smoothly transitioning Level-1 labels
   const gSeam = g.append("g").attr("class", "lu-seam");
   const gHeads = g.append("g").attr("class", "lu-heads");
-  const gFoot = g.append("g").attr("class", "lu-foot");
 
   let state = "ground";
   let zoomedId = null;
-
-  function peakDecade(decArr) {
-    let bestI = 1, bestV = -1;
-    for (let i = 1; i < decArr.length; i++) if (decArr[i] > bestV) { bestV = decArr[i]; bestI = i; }
-    return `${decades[bestI]}s`;
-  }
+  let lastW = 0, lastH = 0;
 
   function showGroundTip(e, d) {
-    const bStr = d.topBoroughs.map(b => `${b.borough} ${Math.round(b.volShare * 100)}%`).join(" · ");
-    tip.show(e, `<b>${d.short}</b><br>${d.subtitle}<br>` +
-      `Volume: <span class="num">${volB(d.volume)} cu ft</span> (<b>${pct(d.volShare)}</b>)<br>` +
-      `Buildings: <span class="num">${fmt(d.count)}</span> (${pct(d.countShare)})<br>` +
-      `Peak build decade: <b>${peakDecade(d.decCount)}</b> · Top: ${bStr}` +
-      (state === "icicle" ? `<br><span style="color:var(--modern);font-size:11px">Click to ${zoomedId === d.id ? "show all grounds" : "zoom into this ground"}</span>` : ""));
+    tip.show(e, `<b>${d.short}</b><br>` +
+      `Buildings: <b>${pct(d.countShare)}</b> (<span class="num">${fmt(d.count)}</span>)<br>` +
+      `Volume: <b>${pct(d.volShare)}</b> (<span class="num">${volB(d.volume)} cu ft</span>)<br>` +
+      `<span class="tip-sub">${d.subtitle}</span>` +
+      (state === "icicle" ? `<br><span class="tip-hint">Click to ${zoomedId === d.id ? "show all grounds" : "zoom in"}</span>` : ""));
   }
 
   function showChildTip(e, d) {
     e.stopPropagation();
     tip.show(e, `<b>${d.groundShort} → ${d.landUse}</b><br>` +
-      `Share of this ground: <b>${pct(d.shareOfGroundVol)}</b> (${volB(d.volume)} cu ft)<br>` +
-      `Share of NYC volume: <span class="num">${pct(d.shareOfCityVol)}</span><br>` +
-      `Buildings: <span class="num">${fmt(d.count)}</span> · Peak decade: <b>${peakDecade(d.decCount)}</b>` +
-      (d.topBorough ? `<br>Largest borough: ${d.topBorough}` : ""));
+      `Buildings: <b>${pct(d.count / d.groundCount)}</b> (<span class="num">${fmt(d.count)}</span>)<br>` +
+      `Volume: <b>${pct(d.shareOfGroundVol)}</b> (<span class="num">${volB(d.volume)} cu ft</span>)<br>` +
+      `<span class="tip-sub">${pct(d.shareOfCityVol)} of total NYC volume</span>`);
   }
 
   function draw(dur = 0) {
     const W = el.clientWidth, H = el.clientHeight;
     if (!W || !H) return;
+    lastW = W; lastH = H;
     svg.attr("width", W).attr("height", H);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ms = reduced ? 0 : dur;
-    const t = svg.transition().duration(ms).ease(d3.easeCubicInOut);
+    const t = svg.transition("layout").duration(ms).ease(d3.easeCubicInOut);
     const isIcicle = state === "icicle";
 
     resetBtn.style("display", isIcicle && zoomedId ? "inline-block" : "none");
 
-    const topPad = 42, botPad = 30;
+    const topPad = 42, botPad = 18;
     const colH = Math.max(240, H - topPad - botPad);
 
-    // Geometry morphs cleanly from Beat 1 (centered 5×20 tower) -> Beat 2 (left-aligned tight 2-level icicle)
+    // Geometry morphs cleanly from Beat 1 (5×20 tower with generous right room) -> Beat 2 (2-level icicle)
     const towerW = Math.min(106, Math.max(72, colH * 0.29));
-    const towerX = Math.max(54, W * 0.34 - towerW / 2);
+    const towerX = Math.max(48, W * 0.27 - towerW / 2);
 
-    const icLeftX = 12;
-    const icRootW = Math.min(205, Math.max(135, W * 0.31));
+    const icLeftX = 8;
+    const icRootW = Math.min(218, Math.max(164, W * 0.36));
     const icChildX = icLeftX + icRootW;
-    const icChildW = Math.max(160, W - icChildX - 12);
+    const icChildW = Math.max(160, W - icChildX - 8);
 
     const rootX = isIcicle ? icLeftX : towerX;
     const rootW = isIcicle ? icRootW : towerW;
@@ -145,7 +137,7 @@ export function landUse(el, D, tip) {
     const innerH = colH - pad * 2;
     const usableH = innerH - rowGap * (visibleGrounds.length - 1);
 
-    // Compute Level-1 vertical spans (using exact volume share in both states so heights match seamlessly!)
+    // Compute Level-1 vertical spans (using exact volume share in both states so heights match seamlessly)
     let cy = innerTop;
     const rows = visibleGrounds.map((d, ri) => {
       const h = (d.volume / totVisVol) * usableH;
@@ -154,8 +146,11 @@ export function landUse(el, D, tip) {
       return out;
     });
 
-    // ---- Outer frame + cornice/plinth (morphs smoothly from skyscraper frame -> icicle frame) ----
-    gFrame.selectAll("rect.main-frame").data([0]).join("rect").attr("class", "main-frame")
+    // ---- Outer frame + cornice/plinth ----
+    gFrame.selectAll("rect.main-frame").data([0]).join(
+      enter => enter.append("rect").attr("class", "main-frame")
+        .attr("x", rootX).attr("y", topPad).attr("width", isIcicle ? icRootW + icChildW : towerW).attr("height", colH)
+    )
       .attr("fill", isIcicle ? "none" : "var(--paper-2)")
       .attr("stroke", "var(--ink)").attr("stroke-width", 1)
       .attr("pointer-events", "none")
@@ -164,31 +159,42 @@ export function landUse(el, D, tip) {
       .attr("width", isIcicle ? icRootW + icChildW : towerW)
       .attr("height", colH);
 
-    gFrame.selectAll("line.cornice").data([0]).join("line").attr("class", "cornice")
+    gFrame.selectAll("line.cornice").data([0]).join(
+      enter => enter.append("line").attr("class", "cornice")
+        .attr("x1", rootX - 4).attr("x2", rootX + rootW + 4).attr("y1", topPad).attr("y2", topPad)
+    )
       .attr("stroke", "var(--ink)").attr("stroke-width", 2).attr("pointer-events", "none")
       .transition(t)
       .attr("x1", rootX - 4).attr("x2", rootX + rootW + 4).attr("y1", topPad).attr("y2", topPad)
       .attr("opacity", isIcicle ? 0 : 1);
 
-    gFrame.selectAll("line.plinth").data([0]).join("line").attr("class", "plinth")
+    gFrame.selectAll("line.plinth").data([0]).join(
+      enter => enter.append("line").attr("class", "plinth")
+        .attr("x1", rootX - 6).attr("x2", rootX + rootW + 6).attr("y1", topPad + colH).attr("y2", topPad + colH)
+    )
       .attr("stroke", "var(--ink)").attr("stroke-width", 1.6).attr("pointer-events", "none")
       .transition(t)
       .attr("x1", rootX - 6).attr("x2", rootX + rootW + 6).attr("y1", topPad + colH).attr("y2", topPad + colH)
       .attr("opacity", isIcicle ? 0 : 1);
 
-    // Quarter ticks on Beat 1 left edge
+    // Quarter ticks on Beat 1 left edge only
     const qTicks = [0, 25, 50, 75, 100];
-    gFrame.selectAll("text.qtl").data(qTicks).join("text").attr("class", "qtl")
-      .attr("text-anchor", "end").style("font-size", "9.5px").style("fill", "var(--ink-3)")
+    gFrame.selectAll("text.qtl").data(qTicks, q => q).join(
+      enter => enter.append("text").attr("class", "qtl").attr("text-anchor", "end")
+        .attr("x", rootX - 9).attr("y", q => innerTop + (q / 100) * innerH + 3)
+    )
+      .style("font-size", "9.5px").style("fill", "var(--ink-3)")
       .text(q => `${q}%`)
       .transition(t)
       .attr("x", rootX - 9)
       .attr("y", q => innerTop + (q / 100) * innerH + 3)
       .attr("opacity", isIcicle ? 0 : 1);
 
-    // ---- SHARED LEVEL-1 GROUND BLOCKS (same DOM elements morph from Beat 1 -> Beat 2!) ----
+    // ---- SHARED LEVEL-1 GROUND BLOCKS ----
+    gLevel1.selectAll("rect.r-box").interrupt("layout");
     const gRoots = gLevel1.selectAll("rect.r-box").data(rows, d => d.id).join(
-      enter => enter.append("rect").attr("class", "r-box").attr("x", rootX).attr("width", rootW).attr("y", d => d.y0).attr("height", d => d.h).attr("opacity", 0),
+      enter => enter.append("rect").attr("class", "r-box")
+        .attr("x", rootX).attr("width", rootW).attr("y", d => d.y0).attr("height", d => Math.max(1, d.h)).attr("opacity", 0),
       update => update,
       exit => exit.transition(t).attr("opacity", 0).remove()
     );
@@ -209,7 +215,7 @@ export function landUse(el, D, tip) {
       .attr("width", rootW).attr("height", d => Math.max(1, d.h))
       .attr("opacity", isIcicle ? 1 : 0.14);
 
-    // ---- 100-WINDOW OVERLAY (sits directly on Level 1 in Beat 1, glides & dissolves on Beat 2!) ----
+    // ---- 100-TILE OVERLAY (Beat 1 -> dissolves on Beat 2) ----
     const winInnerX = rootX + 4, winInnerY = topPad + 4;
     const winInnerW = rootW - 8, winInnerH = colH - 8;
     const stepX = winInnerW / COLS, stepY = winInnerH / ROWS;
@@ -225,7 +231,13 @@ export function landUse(el, D, tip) {
     }
 
     gWindows.attr("pointer-events", isIcicle ? "none" : null);
-    gWindows.selectAll("rect.win").data(windows, w => w.idx).join("rect").attr("class", "win")
+    gWindows.selectAll("rect.win").data(windows, w => w.idx).join(
+      enter => enter.append("rect").attr("class", "win")
+        .attr("x", w => winInnerX + w.c * stepX + gap / 2)
+        .attr("y", w => winInnerY + w.r * stepY + gap / 2)
+        .attr("width", winW).attr("height", winH)
+        .attr("fill", w => w.fill).attr("opacity", isIcicle ? 0 : 0.94)
+    )
       .attr("rx", 0.5).style("cursor", "pointer")
       .on("pointermove", (e, w) => showGroundTip(e, w.ground))
       .on("pointerleave", tip.hide)
@@ -240,17 +252,25 @@ export function landUse(el, D, tip) {
       id: d.id,
       path: steppedBoundaryPath(d.end, winInnerX, winInnerY, stepX, stepY, winInnerW),
     }));
-    gWindows.selectAll("path.seg-cut").data(cuts, d => d.id).join("path").attr("class", "seg-cut")
+    gWindows.selectAll("path.seg-cut").data(cuts, d => d.id).join(
+      enter => enter.append("path").attr("class", "seg-cut").attr("d", d => d.path)
+    )
       .attr("fill", "none").attr("stroke", "var(--paper)").attr("stroke-width", 2).attr("pointer-events", "none")
       .transition(t).attr("d", d => d.path).attr("opacity", isIcicle ? 0 : 1);
 
-    // ---- SHARED LEVEL-1 LABELS (glide from outside-right in Beat 1 -> inside Level-1 spine in Beat 2!) ----
+    // ---- SHARED LEVEL-1 LABELS (outside-right on Beat 1 -> cleanly inside Level-1 column on Beat 2) ----
+    gLabels.selectAll("g.l1-lab").interrupt("layout");
     const labSel = gLabels.selectAll("g.l1-lab").data(rows, d => d.id).join(
       enter => {
         const s = enter.append("g").attr("class", "l1-lab").attr("opacity", 0);
-        s.append("line").attr("class", "l1-tick");
-        s.append("text").attr("class", "l1-main");
-        s.append("text").attr("class", "l1-sub");
+        const initX = isIcicle ? rootX + 10 : rootX + rootW + 14;
+        s.append("line").attr("class", "l1-tick")
+          .attr("x1", rootX + rootW + 2).attr("x2", rootX + rootW + 10)
+          .attr("y1", d => (d.y0 + d.y1) / 2).attr("y2", d => (d.y0 + d.y1) / 2);
+        s.append("text").attr("class", "l1-main")
+          .attr("x", initX).attr("y", d => (d.y0 + d.y1) / 2 - 2);
+        s.append("text").attr("class", "l1-sub")
+          .attr("x", initX).attr("y", d => (d.y0 + d.y1) / 2 + 12);
         return s;
       },
       update => update,
@@ -262,8 +282,15 @@ export function landUse(el, D, tip) {
       const s = d3.select(this);
       const st = GROUND_STYLE[d.id];
       const midY = (d.y0 + d.y1) / 2;
-      const compactRow = isIcicle && d.h < 32;
+      const compactRow = isIcicle && d.h < 36;
       const lx = isIcicle ? rootX + 10 : rootX + rootW + 14;
+
+      const mainText = isIcicle
+        ? (compactRow ? `${st.compactLabel} · ${pct(d.volShare)}` : st.icicleLabel)
+        : `${d.short} · ${pct(d.volShare)}`;
+      const subText = isIcicle
+        ? `${pct(d.volShare)} of volume`
+        : `${volB(d.volume)} cu ft · ${fmt(d.count)} buildings`;
 
       s.select("line.l1-tick")
         .attr("stroke", st.fill).attr("stroke-width", 1.2)
@@ -274,9 +301,9 @@ export function landUse(el, D, tip) {
 
       s.select("text.l1-main")
         .style("font-family", "var(--font-display)")
-        .style("font-size", compactRow ? "10.5px" : "12.5px")
+        .style("font-size", compactRow ? "11px" : "12px")
         .style("font-weight", "500")
-        .text(isIcicle ? (compactRow ? `${d.short} · ${pct(d.volShare)}` : d.short) : `${d.short} · ${pct(d.volShare)}`)
+        .text(mainText)
         .transition(t)
         .style("fill", isIcicle ? st.text : "var(--ink)")
         .attr("x", lx)
@@ -286,15 +313,15 @@ export function landUse(el, D, tip) {
       s.select("text.l1-sub")
         .style("font-family", "var(--font-figure)")
         .style("font-size", "10px")
-        .text(isIcicle ? `${pct(d.volShare)} vol · ${volB(d.volume)} · ${fmt(d.count)} bldgs` : `${volB(d.volume)} cu ft · ${fmt(d.count)} bldgs (${pct(d.countShare)})`)
+        .text(subText)
         .transition(t)
         .style("fill", isIcicle ? st.text : "var(--ink-3)")
         .attr("x", lx)
         .attr("y", midY + 12)
-        .attr("opacity", !isIcicle ? 1 : (d.h >= 38 ? 0.88 : 0));
+        .attr("opacity", !isIcicle ? 1 : (d.h >= 36 ? 0.88 : 0));
     });
 
-    // ---- LEVEL 2: 2026 PLUTO LAND USE BLOCKS (extrude flush rightward from Level-1's exact right edge!) ----
+    // ---- LEVEL 2: 2026 PLUTO LAND USE BLOCKS ----
     const childData = [];
     if (isIcicle) {
       for (const row of rows) {
@@ -306,6 +333,7 @@ export function landUse(el, D, tip) {
             ri: row.ri,
             groundId: row.id,
             groundShort: row.short,
+            groundCount: row.count,
             ...ch,
             y0: ly,
             h: chH,
@@ -315,112 +343,133 @@ export function landUse(el, D, tip) {
       }
     }
 
-    const gChilds = gLevel2.selectAll("g.ic-child").data(childData, d => d.key).join(
-      enter => {
-        const s = enter.append("g").attr("class", "ic-child");
-        s.append("rect").attr("class", "c-box")
-          .attr("x", icChildX).attr("width", 0).attr("y", d => d.y0).attr("height", d => Math.max(0.5, d.h));
-        s.append("text").attr("class", "c-lab").attr("x", icChildX + 10).attr("y", d => d.y0 + d.h / 2 + 4).attr("opacity", 0);
-        s.append("text").attr("class", "c-pct").attr("x", icChildX + icChildW - 10).attr("y", d => d.y0 + d.h / 2 + 4).attr("opacity", 0);
-        return s;
-      },
-      update => update,
-      exit => {
-        exit.select("rect.c-box").transition(t).attr("width", 0).attr("opacity", 0);
-        exit.selectAll("text").transition(t).attr("opacity", 0);
-        exit.transition(t).remove();
+    // Interrupt any in-flight exit/update transitions on Level-2 children so rapid toggling never drops or sticks elements
+    gLevel2.interrupt("layout");
+    gLevel2.selectAll("g.ic-child").interrupt("layout");
+    gLevel2.selectAll("g.ic-child rect, g.ic-child text").interrupt("layout");
+
+    if (!isIcicle) {
+      gLevel2.attr("pointer-events", "none");
+      gLevel2.selectAll("g.ic-child")
+        .on("pointerenter", null).on("pointermove", null).on("pointerleave", null).on("click", null);
+      if (ms === 0) {
+        gLevel2.attr("opacity", 0).attr("display", "none");
+        gLevel2.selectAll("g.ic-child").remove();
+      } else {
+        gLevel2.selectAll("g.ic-child rect.c-box").transition("layout").duration(ms).ease(d3.easeCubicInOut).attr("width", 0).attr("opacity", 0);
+        gLevel2.selectAll("g.ic-child text").transition("layout").duration(ms * 0.6).attr("opacity", 0);
+        gLevel2.transition("layout").duration(ms).attr("opacity", 0).on("end", () => {
+          if (state !== "icicle") {
+            gLevel2.attr("display", "none");
+            gLevel2.selectAll("g.ic-child").remove();
+          }
+        });
       }
-    );
+    } else {
+      gLevel2.attr("display", null).attr("pointer-events", null).attr("opacity", 1);
+      const gChilds = gLevel2.selectAll("g.ic-child").data(childData, d => d.key).join(
+        enter => {
+          const s = enter.append("g").attr("class", "ic-child");
+          s.append("rect").attr("class", "c-box")
+            .attr("x", icChildX).attr("width", 0).attr("y", d => d.y0).attr("height", d => Math.max(0.5, d.h)).attr("opacity", 0.96);
+          s.append("text").attr("class", "c-lab").attr("x", icChildX + 10).attr("y", d => d.y0 + d.h / 2 + 4).attr("opacity", 0);
+          s.append("text").attr("class", "c-pct").attr("x", icChildX + icChildW - 10).attr("y", d => d.y0 + d.h / 2 + 4).attr("opacity", 0);
+          return s;
+        },
+        update => update,
+        exit => exit.on("pointerenter", null).on("pointermove", null).on("pointerleave", null).on("click", null)
+          .transition("layout").duration(ms * 0.6).attr("opacity", 0).on("end", function () { this.remove(); })
+      );
 
-    gChilds.style("cursor", "pointer")
-      .on("pointerenter", (e, d) => {
-        gChilds.select("rect.c-box").attr("opacity", x => x.key === d.key ? 1 : (x.groundId === d.groundId ? 0.55 : 0.85));
-        showChildTip(e, d);
-      })
-      .on("pointermove", (e, d) => showChildTip(e, d))
-      .on("pointerleave", () => {
-        gChilds.select("rect.c-box").attr("opacity", 0.96);
-        tip.hide();
-      })
-      .on("click", (e, d) => {
-        e.stopPropagation();
-        zoomedId = zoomedId === d.groundId ? null : d.groundId;
-        tip.hide();
-        draw(500);
+      gChilds.style("cursor", "pointer")
+        .on("pointerenter", (e, d) => {
+          gChilds.select("rect.c-box").attr("opacity", x => x.key === d.key ? 1 : (x.groundId === d.groundId ? 0.55 : 0.85));
+          showChildTip(e, d);
+        })
+        .on("pointermove", (e, d) => showChildTip(e, d))
+        .on("pointerleave", () => {
+          gChilds.select("rect.c-box").attr("opacity", 0.96);
+          tip.hide();
+        })
+        .on("click", (e, d) => {
+          e.stopPropagation();
+          zoomedId = zoomedId === d.groundId ? null : d.groundId;
+          tip.hide();
+          draw(500);
+        });
+
+      gChilds.each(function (d) {
+        const s = d3.select(this);
+        const darkFill = d.landUse === "Institutional" || d.landUse === "Commercial";
+        const textFill = darkFill ? "var(--paper)" : "var(--ink)";
+        const delay = ms ? d.ri * 40 : 0;
+
+        s.select("rect.c-box")
+          .attr("fill", LU_COLOR[d.landUse] || "var(--lu-other)")
+          .attr("stroke", "var(--paper)").attr("stroke-width", 0.5)
+          .transition("layout").duration(ms).delay(delay).ease(d3.easeCubicOut)
+          .attr("x", icChildX).attr("y", d.y0)
+          .attr("width", icChildW).attr("height", Math.max(0.5, d.h))
+          .attr("opacity", 0.96);
+
+        s.select("text.c-lab")
+          .style("font-family", "var(--font-display)").style("font-size", "11.5px").style("font-weight", "500")
+          .style("fill", textFill)
+          .text(d.h >= 15 ? d.landUse : "")
+          .transition("layout").duration(ms).delay(delay).ease(d3.easeCubicOut)
+          .attr("x", icChildX + 10).attr("y", d.y0 + d.h / 2 + 4)
+          .attr("opacity", d.h >= 15 ? 1 : 0);
+
+        s.select("text.c-pct")
+          .attr("text-anchor", "end")
+          .style("font-family", "var(--font-figure)").style("font-size", "10.5px")
+          .style("fill", textFill)
+          .text(d.h >= 15 ? pct(d.shareOfGroundVol) : "")
+          .transition("layout").duration(ms).delay(delay).ease(d3.easeCubicOut)
+          .attr("x", icChildX + icChildW - 10).attr("y", d.y0 + d.h / 2 + 4)
+          .attr("opacity", d.h >= 15 ? 0.9 : 0);
       });
-
-    gChilds.each(function (d) {
-      const s = d3.select(this);
-      const darkFill = d.landUse === "Institutional" || d.landUse === "Commercial";
-      const textFill = darkFill ? "var(--paper)" : "var(--ink)";
-      const ct = svg.transition().duration(ms).delay(ms ? d.ri * 50 : 0).ease(d3.easeCubicOut);
-
-      s.select("rect.c-box")
-        .attr("fill", LU_COLOR[d.landUse] || "var(--lu-other)")
-        .attr("stroke", "var(--paper)").attr("stroke-width", 0.5)
-        .transition(ct)
-        .attr("x", icChildX).attr("y", d.y0)
-        .attr("width", icChildW).attr("height", Math.max(0.5, d.h))
-        .attr("opacity", 0.96);
-
-      s.select("text.c-lab")
-        .style("font-family", "var(--font-display)").style("font-size", "11.5px").style("font-weight", "500")
-        .style("fill", textFill)
-        .text(d.h >= 15 ? d.landUse : "")
-        .transition(ct)
-        .attr("x", icChildX + 10).attr("y", d.y0 + d.h / 2 + 4)
-        .attr("opacity", d.h >= 15 ? 1 : 0);
-
-      s.select("text.c-pct")
-        .attr("text-anchor", "end")
-        .style("font-family", "var(--font-figure)").style("font-size", "10.5px")
-        .style("fill", textFill)
-        .text(d.h >= 15 ? `${pct(d.shareOfGroundVol)} (${volB(d.volume)})` : "")
-        .transition(ct)
-        .attr("x", icChildX + icChildW - 10).attr("y", d.y0 + d.h / 2 + 4)
-        .attr("opacity", d.h >= 15 ? 0.9 : 0);
-    });
+    }
 
     // Crisp 0.9px ink seam between Level 1 & Level 2
+    gSeam.selectAll("line.ic-seam").interrupt("layout");
     gSeam.selectAll("line.ic-seam").data(isIcicle ? [0] : []).join(
-      enter => enter.append("line").attr("class", "ic-seam").attr("opacity", 0),
+      enter => enter.append("line").attr("class", "ic-seam")
+        .attr("x1", icChildX).attr("x2", icChildX).attr("y1", topPad).attr("y2", topPad + colH).attr("opacity", 0),
       update => update,
       exit => exit.transition(t).attr("opacity", 0).remove()
     )
       .attr("stroke", "var(--ink)").attr("stroke-width", 0.9).attr("pointer-events", "none")
       .transition(t).attr("x1", icChildX).attr("x2", icChildX).attr("y1", topPad).attr("y2", topPad + colH).attr("opacity", 1);
 
-    // Headers
+    // Concise headers
     const heads = isIcicle
       ? [
-          { id: "h1", x: icLeftX, anchor: "start", text: zoomedId ? `PRE-URBAN GROUND · ${zoomedId.toUpperCase()}` : "PRE-URBAN GROUND (100% VOL)" },
-          { id: "h2", x: icChildX, anchor: "start", text: "2026 PLUTO LAND USE (FIXED ORDER)" },
+          { id: "h1", x: icLeftX, anchor: "start", text: "PRE-URBAN GROUND" },
+          { id: "h2", x: icChildX, anchor: "start", text: "2026 LAND USE" },
         ]
-      : [{ id: "h1", x: towerX + towerW / 2, anchor: "middle", text: "PRE-URBAN GROUND · 100 WINDOWS = 100% VOL" }];
+      : [{ id: "h1", x: towerX + towerW / 2, anchor: "middle", text: "PRE-URBAN GROUND" }];
 
+    gHeads.selectAll("text").interrupt("layout");
     gHeads.selectAll("text").data(heads, d => d.id).join(
-      enter => enter.append("text").attr("class", "lab").attr("y", topPad - 14).attr("opacity", 0),
+      enter => enter.append("text").attr("class", "lab").attr("x", d => d.x).attr("y", topPad - 14).attr("opacity", 0),
       update => update,
       exit => exit.transition(t).attr("opacity", 0).remove()
     ).attr("text-anchor", d => d.anchor).text(d => d.text)
       .transition(t).attr("x", d => d.x).attr("y", topPad - 14).attr("opacity", 1);
-
-    const footText = isIcicle
-      ? "USDA NRCS NYC Soil Survey × 2026 PLUTO · Click any ground stratum to zoom its 2026 breakdown"
-      : `20 floors × 5 windows = 100% of volume (${fmt(D.matchedBuildings)} buildings matched to USDA soil polygons)`;
-    gFoot.selectAll("text").data([footText]).join("text")
-      .attr("x", W / 2).attr("y", H - 8).attr("text-anchor", "middle")
-      .style("font-size", "10.5px").style("fill", "var(--ink-3)").text(d => d);
   }
 
   draw(0);
-  new ResizeObserver(() => draw(0)).observe(el);
+  new ResizeObserver(() => {
+    if (el.clientWidth !== lastW || el.clientHeight !== lastH) draw(0);
+  }).observe(el);
 
   return {
     step(s) {
+      const same = s === state && !zoomedId;
       state = s;
       zoomedId = null;
-      draw(620);
+      draw(same ? 0 : 620);
     },
     tableHtml() {
       const luCols = D.landUseOrder;

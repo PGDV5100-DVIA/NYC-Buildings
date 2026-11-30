@@ -52,8 +52,8 @@
   --lu-mixed: #DCA270;         /* warm apricot + architectural cross-grid, see #h-mixed */
   --lu-other: #CCC5B9;         /* transport, parking, vacant: vellum tint + dots */
 
-  /* Labor (BLS OEWS): cyanotype wash, light to dark = lower to higher wage */
-  --wage-1: #DCE4EA; --wage-2: #B4C6D3; --wage-3: #84A0B4; --wage-4: #577892; --wage-5: #2C455A;
+  /* Labor (BLS OEWS May 2025): wage-anchored darker cyanotype scale ($61k / $80k / $102k / $130k / $158k) */
+  --wage-1: #8FA9BD; --wage-2: #6385A0; --wage-3: #3D5E79; --wage-4: #233E57; --wage-5: #112233;
 
   /* Line work */
   --hair: 0.5px;
