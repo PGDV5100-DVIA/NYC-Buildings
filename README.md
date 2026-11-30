@@ -2,7 +2,7 @@
 
 **There is a story behind every building in New York: where it stands, what the land was before it, and who built it.**
 
-A scrolling data story in D3.js, published with GitHub Pages. It starts with every building completed in New York since 1880, then zooms in on 2026: the 868,596 buildings that stand today.
+A scrolling data story in D3.js, published with GitHub Pages: **[pgdv5100-dvia.github.io/NYC-Buildings](https://pgdv5100-dvia.github.io/NYC-Buildings/)**. It starts with every building completed in New York since 1880, then zooms in on 2026: the 868,596 buildings that stand today.
 
 ### Questions
 
@@ -84,15 +84,14 @@ All rules live in `scripts/build_data.py`. If you change one, update this sectio
 
 ```
 index.html                 the story (GitHub Pages serves the repo root)
-assets/css/tokens.css      colours, type, spacing: one source for site, styleguide, slides
+assets/css/tokens.css      colours, type, spacing
 assets/css/site.css        shared components
 assets/js/main.js          loads data, connects scroll steps to charts
 assets/js/chapters/*.js    one module per plate
 data/*.json                small, processed files the site reads (committed)
 data/raw/                  full downloads, ~190 MB (gitignored; rebuild with the fetch script)
 scripts/                   Python pipeline
-styleguide/index.html      typography, palette, components, slide frame
-PLAN.md                    plan and wireframe
+process/                   Prototype It 1 deck (.pptx) and style guide (.pdf)
 ```
 
 ### Run locally

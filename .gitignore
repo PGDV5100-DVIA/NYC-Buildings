@@ -1,5 +1,17 @@
+# Data downloads (rebuild with scripts/fetch_*.py)
 data/raw/
-styleguide/moodboard/
+
+# Local working files, not published
+slides/
+styleguide/
+PLAN.md
+scripts/build_slides.py
+
+# Office lock files
+~$*
+
+# Python / OS / tools
 __pycache__/
-.DS_Store
 .venv/
+.DS_Store
+.claude/
