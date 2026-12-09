@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Buildings</title>
 <meta name="description" content="868,596 buildings in New York City: where they stand, what ground lies beneath them, and who built them.">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=14">
 </head>
 <body>
 
 <!-- OPENING -->
 <header class="sheet sheet-hero">
   <h1>NYC Buildings</h1>
-  <p class="lede">[Intro placeholder — 1–2 sentences framing the 868,596 buildings standing across New York City in 2026.]</p>
+  <p class="lede">Understanding the changing cityscape through buildings data. 868,596 buildings stand in NYC today, each with its own history of when and where it was erected, what ground it claims, and who built it.</p>
 </header>
 
 <!-- OVERVIEW: 1880–2026 SCROLL -->
@@ -30,30 +30,31 @@
 
       <div class="step is-active" data-chart="overview" data-step="count">
         <h3>Count</h3>
-        <p class="step-stat">868,596 buildings standing in 2026</p>
-        <p>Each bar tracks the cumulative total of standing buildings since 1880. Buildings completed in 1961 or later account for 23.3% of the city's stock.</p>
+        <p class="step-stat">868,596 buildings stand in 2026</p>
+        <p>Each bar tracks the cumulative total of standing buildings since 1880. The 1961 New York’s Zoning Resolution marked the city’s modern building era by favouring taller, straight-sided towers.</p>
       </div>
       <div class="step" data-chart="overview" data-step="volume">
         <h3>Volume</h3>
         <p class="step-stat">85.8B cu ft standing in 2026</p>
-        <p>Measured by footprint times roof height, buildings constructed after the 1961 Zoning Resolution jump from 23.3% of count to 40.3% of total volume—nearly twice the volume per building.</p>
+        <p>Calculated by footprint × roof height. Buildings completed from 1961 onward jump from 23.3% of count to 40.3% of total volume, packing nearly twice the space into each building.</p>
       </div>
       <div class="step" data-chart="overview" data-step="lost">
         <h3>Demolitions</h3>
         <p class="step-stat">43,102 buildings demolished</p>
-        <p>City demolition records begin in 1996, shown below zero in orange—removing 43,102 buildings and 2.38B cu ft of built space over three decades.</p>
+        <p>City demolition records start from 1996, shown below zero in orange. Over those thirty years, NYC built two buildings for every one torn down (86,899 built), but added nearly seven times as much volume as smaller structures gave way to larger ones (16.05B cu ft added).</p>
+        <p class="step-hint">Use <kbd>←</kbd> and <kbd>→</kbd> to flick back to previous views.</p>
       </div>
       <div class="step" data-chart="overview" data-step="zoom">
         <h3>2026</h3>
         <p class="step-stat">868,596 buildings<br>85.8B cu ft</p>
-        <p>Isolating today's skyline lets us unpack where these buildings stand across the five boroughs, what ground lies beneath them, and who built them.</p>
+        <p>Isolating today's standing stock lets us look inside the city as it stands: where these buildings cluster across the five boroughs, what terrain lies beneath them, and who raised them.</p>
         <button type="button" class="cta-link" id="enter-binder">Explore 2026 ↓</button>
       </div>
     </div>
     <div class="fig" id="fig-overview"></div>
   </div>
   <details class="data-table" id="table-overview">
-    <summary>Reference data · 1880–2026</summary>
+    <summary>Reference data: 1880–2026</summary>
     <div class="table-wrap"></div>
   </details>
 </section>
@@ -114,11 +115,11 @@
 
 <!-- NOTES -->
 <footer class="sheet sheet-footer" id="notes">
-  <p class="lede closing-placeholder">[Closing takeaway placeholder.]</p>
-  <p class="caption"><strong>Sources:</strong> NYC OTI Building Footprints &amp; Historic; NYC DCP PLUTO; USDA NRCS NYC Soil Survey (SSURGO); U.S. BLS OEWS May 2025 (MSA 35620) &amp; Building Trades (1907–1970); FRED CPI-U, CES, PPI Construction Materials &amp; NBER Building Materials; ENR Construction Cost Index. <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">Methods &amp; citations</a>.</p>
+  <p class="lede closing-placeholder">New York's 868,596 buildings are more than a skyline. They record where density concentrates, how historic ground still directs modern land use, and how unevenly the rewards of building the city are shared among the workers who raise it.</p>
+  <p class="caption"><strong>Sources:</strong> NYC OTI Building Footprints &amp; Historic; NYC DCP PLUTO; USDA NRCS NYC Soil Survey (SSURGO); U.S. BLS OEWS May 2025 (MSA 35620). <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">Methods &amp; citations</a>.</p>
 </footer>
 
 <div class="tip" role="tooltip"></div>
-<script type="module" src="assets/js/main.js?v=10"></script>
+<script type="module" src="assets/js/main.js?v=19"></script>
 </body>
 </html>

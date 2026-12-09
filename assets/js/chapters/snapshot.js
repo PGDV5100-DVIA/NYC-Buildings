@@ -103,15 +103,19 @@ export function snapshot(el, D, tip) {
 
   function showTip(e, boroName) {
     const d = full.find(x => x.borough === boroName);
+    const head = `<div class="tip-head"><span class="tip-sw" style="background:${d.color}"></span><div class="tip-head-text"><div class="tip-title">${d.borough}</div></div></div>`;
     if (state === "count") {
-      tip.show(e, `<b>${d.borough}</b><br>` +
-        `Buildings: <b>${pct(d.countShare)}</b> (<span class="num">${fmt(d.count)}</span>)`);
+      tip.show(e, head + `<div class="tip-rows">` +
+        `<div class="tip-row"><span class="tip-k">Share of buildings</span><span class="tip-v">${pct(d.countShare)}</span></div>` +
+        `<div class="tip-row"><span class="tip-k">Standing buildings</span><span class="tip-v">${fmt(d.count)}</span></div>` +
+      `</div>`);
       return;
     }
-    tip.show(e, `<b>${d.borough}</b><br>` +
-      `Buildings: <b>${pct(d.countShare)}</b> (<span class="num">${fmt(d.count)}</span>)<br>` +
-      `Volume: <b>${pct(d.volShare)}</b> (<span class="num">${volB(d.volume)} cu ft</span>)<br>` +
-      `Avg building: <span class="num">${fmt(d.avgVol)}</span> cu ft`);
+    tip.show(e, head + `<div class="tip-rows">` +
+      `<div class="tip-row"><span class="tip-k">Buildings</span><span class="tip-v">${pct(d.countShare)}<span class="tip-v-sub">${fmt(d.count)}</span></span></div>` +
+      `<div class="tip-row"><span class="tip-k">Volume</span><span class="tip-v">${pct(d.volShare)}<span class="tip-v-sub">${volB(d.volume)} cu ft</span></span></div>` +
+      `<div class="tip-row"><span class="tip-k">Avg. building</span><span class="tip-v">${fmt(d.avgVol)} cu ft</span></div>` +
+    `</div>`);
   }
 
   // Exact proportional vertical spans (used for labels & connecting ribbons along the building facade)
@@ -282,7 +286,7 @@ export function snapshot(el, D, tip) {
       const midY = (d.y0 + d.y1) / 2;
       const shareStr = side === "right" ? pct(d.volShare) : pct(d.countShare);
       const subStr = side === "right" ? `${volB(d.volume)} cu ft` : `${fmt(d.count)} buildings`;
-      const mainLabel = `${d.borough} · ${shareStr}`;
+      const isBold = d.borough === "Manhattan" || d.borough === "Queens";
 
       s.select("line.l-tick")
         .attr("stroke", d.color).attr("stroke-width", 1.2)
@@ -290,14 +294,21 @@ export function snapshot(el, D, tip) {
         .attr("x1", tickX1).attr("x2", tickX2)
         .attr("y1", midY).attr("y2", midY);
 
-      s.select("text.l-main")
+      const tMain = s.select("text.l-main")
         .attr("text-anchor", anchor)
         .style("font-family", "var(--font-display)")
         .style("font-size", "12.5px")
-        .style("font-weight", d.borough === "Manhattan" || d.borough === "Queens" ? "600" : "500")
-        .style("fill", "var(--ink)")
-        .text(mainLabel)
-        .transition(t).attr("x", lx).attr("y", midY - 1);
+        .style("font-weight", isBold ? "600" : "500")
+        .style("fill", "var(--ink)");
+      tMain.text(null);
+      tMain.append("tspan").text(d.borough);
+      tMain.append("tspan")
+        .style("font-family", "var(--font-figure)")
+        .style("font-size", "11px")
+        .style("font-weight", isBold ? "600" : "400")
+        .style("fill", isBold ? d.color : "var(--ink-2)")
+        .text(`\u2002${shareStr}`);
+      tMain.transition(t).attr("x", lx).attr("y", midY - 1);
 
       s.select("text.l-sub")
         .attr("text-anchor", anchor)

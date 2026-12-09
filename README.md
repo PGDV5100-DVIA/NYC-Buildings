@@ -17,7 +17,7 @@ A scrolling data story in D3.js, published with GitHub Pages: **[pgdv5100-dvia.g
 | 01 | Overview (Scroll) | Running total of buildings 1880–2026 (`count` → `volume` w/ 1961 Zoning cut-off → `lost` → `zoom 2026`) | S1, S2 |
 | 02 | Physical (Binder) | Paired 100% pictorial percentage bars: 5-borough count vs. volume rank flip | S1 |
 | 03 | Historical (Binder) | 2-level horizontal icicle: pre-urban ground (USDA Soil Survey) → 2026 PLUTO land use + aligned 1880–2026 era histograms | S1, S3, S4 |
-| 04 | Social (Binder) | 100% pictorial workforce roles → payroll wage disparity (`N × median wage`) → 1907–2025 historical wages anchored to building eras | S1, S5 |
+| 04 | Social (Binder) | 100% pictorial workforce roles → wage portion disparity (`N × median wage`) | S5 |
 
 ---
 
@@ -29,7 +29,7 @@ A scrolling data story in D3.js, published with GitHub Pages: **[pgdv5100-dvia.g
 | S2 | Building Historic | NYC OTI | ArcGIS `BUILDING_HISTORIC_view/FeatureServer/0` | Demolished buildings and demolition year |
 | S3 | PLUTO (Primary Land Use Tax Lot Output) | NYC Department of City Planning (DCP) | NYC Open Data `64uk-42ks` | Current land use & lot centroids per tax lot |
 | S4 | New York City Soil Survey (SSURGO, 5 counties: `NY005`, `NY047`, `NY061`, `NY081`, `NY085`) | USDA Natural Resources Conservation Service (NRCS) | Soil Data Access REST API (`sdmdataaccess.sc.egov.usda.gov`) | Pre-urban ground / landfill / marsh / outwash / till beneath standing buildings (Plate 03) |
-| S5 | OEWS May 2025 (MSA 35620), *Union Wages & Hours: Building Trades* (1907–1970), CES (`CES2000000008`), CPI-U (`CPIAUCNS`), ENR Construction Cost Index (1913–2024) | U.S. BLS, St. Louis Fed (FRED / FRASER) & Engineering News-Record | BLS Public Data API v2, FRED CSVs & ENR CCI tables | Construction job roles, modern wage disparity, and 1907–2025 real building cost vs. builder wages (Plate 04) |
+| S5 | OEWS May 2025 (MSA 35620) | U.S. Bureau of Labor Statistics | BLS Public Data API v2 | Construction job roles and modern wage disparity (Plate 04) |
 
 ### Citations
 

@@ -16,9 +16,10 @@ export function overview(el, D, tip, tableEl) {
     let hist = base, mod = 0, cl = 0; // Fold pre-1880/unknown stock cleanly into Historic (<1961)
     return { key, rows: D.timeline.map(r => {
       const built = r[off] + r[off + 1];
+      const lost = r[off + 2];
       r[0] < MODERN ? (hist += built) : (mod += built);
-      cl += r[off + 2];
-      return { y: r[0], built, hist, mod, cl, net: hist + mod - cl };
+      cl += lost;
+      return { y: r[0], built, lost, hist, mod, cl, net: hist + mod - cl };
     }) };
   });
 
@@ -191,7 +192,21 @@ export function overview(el, D, tip, tableEl) {
       })
       .on("pointermove", (e, r) => {
         const rc = series[0].rows[r.y - TA], rv = series[1].rows[r.y - TA];
-        tip.show(e, `<b>${r.y}</b><br><span class="num">${fmt(rc.net)}</span> buildings standing<br><span class="num">${big(rv.net)}</span> cu ft standing<br><span class="num">${fmt(rc.built)}</span> completed this year${rc.cl ? `<br><span class="num" style="color:var(--lost)">${fmt(rc.cl)}</span> demolished since 1996` : ""}`);
+        const demoYearHtml = state === "lost" && rc.lost
+          ? `<div class="tip-row is-lost"><span class="tip-k">Demolished this year</span><span class="tip-v">${fmt(rc.lost)}</span></div>`
+          : "";
+        const demoCumHtml = showLost && rc.cl
+          ? `<div class="tip-row is-lost"><span class="tip-k">Demolished since 1996</span><span class="tip-v">${fmt(rc.cl)}</span></div>`
+          : "";
+        tip.show(e,
+          `<div class="tip-head"><div class="tip-head-text"><div class="tip-title num">${r.y}</div></div></div>` +
+          `<div class="tip-rows">` +
+            `<div class="tip-row"><span class="tip-k">Standing buildings</span><span class="tip-v">${fmt(rc.net)}</span></div>` +
+            `<div class="tip-row"><span class="tip-k">Standing volume</span><span class="tip-v">${big(rv.net)} cu ft</span></div>` +
+            `<div class="tip-row"><span class="tip-k">Completed this year</span><span class="tip-v">${fmt(rc.built)}</span></div>` +
+            `${demoYearHtml}${demoCumHtml}` +
+          `</div>`
+        );
       })
       .on("pointerleave", tip.hide);
 

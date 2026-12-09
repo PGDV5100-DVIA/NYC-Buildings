@@ -1,17 +1,13 @@
-"""Fetch authoritative BLS & FRED labor datasets for Plate 04 via official public APIs.
+"""Fetch authoritative BLS OEWS labor dataset for Plate 04 via official public API.
 
 Sources:
-  1. BLS Public Data API v2 (https://api.bls.gov/publicAPI/v2/timeseries/data/)
-     OEWS MSA 35620 (New York-Newark-Jersey City, NY-NJ) — employment, median & mean annual wages
-     for Construction & Extraction occupations (SOC 47-*) plus Construction Managers (11-9021),
-     Architects (17-1011), Civil Engineers (17-2051), Cost Estimators (13-1051), Drafters (17-3011).
-  2. FRED BLS CPI-U (CPIAUCNS, 1913-present) for inflation adjustment to real 2025/2026 dollars.
-  3. FRED BLS CES Construction Avg Hourly Earnings (CES2000000008, 1947-present).
+  BLS Public Data API v2 (https://api.bls.gov/publicAPI/v2/timeseries/data/)
+  OEWS MSA 35620 (New York-Newark-Jersey City, NY-NJ) — employment, median & mean annual wages
+  for Construction & Extraction occupations (SOC 47-*) plus Construction Managers (11-9021),
+  Architects (17-1011), Civil Engineers (17-2051), Cost Estimators (13-1051), Drafters (17-3011).
 
 Writes to data/raw/:
   oews_35620.json      BLS OEWS MSA 35620 occupations (employment, annual median, hourly median, annual mean)
-  fred_cpi.csv         BLS CPI-U monthly index (1913-present)
-  fred_ces_const.csv   BLS Construction avg hourly earnings (1947-present)
 
 Run:
   uv run --with certifi python scripts/fetch_labor.py
@@ -29,10 +25,6 @@ RAW = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
 RAW.mkdir(parents=True, exist_ok=True)
 
 BLS_API = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
-FRED_CPI = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS"
-FRED_CES = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES2000000008"
-FRED_PPI_MAT = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WPUSI012011"
-FRED_NBER_MAT = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0468AUSM336NNBR"
 
 # Core NYC building-delivery occupations (SOC 6-digit without hyphen)
 OCCS = [
@@ -115,21 +107,8 @@ def fetch_oews_api():
     return {"source": BLS_API, "area": "35620", "areaTitle": "New York-Newark-Jersey City, NY-NJ", "year": ref_year, "rows": rows}
 
 
-def fetch_url(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "NYC-Buildings-Research/1.0"})
-    with urllib.request.urlopen(req, timeout=90, context=SSL) as r:
-        return r.read()
-
-
 if __name__ == "__main__":
     print("Fetching BLS OEWS MSA 35620 via official BLS Public Data API v2...")
     oews = fetch_oews_api()
     (RAW / "oews_35620.json").write_text(json.dumps(oews, indent=2))
-    print("Fetching FRED CPI-U (1913-present)...")
-    (RAW / "fred_cpi.csv").write_bytes(fetch_url(FRED_CPI))
-    print("Fetching FRED BLS Construction Hourly Earnings (1947-present)...")
-    (RAW / "fred_ces_const.csv").write_bytes(fetch_url(FRED_CES))
-    print("Fetching FRED BLS PPI Construction Materials (1947-present) & NBER Building Materials (1890-1951)...")
-    (RAW / "fred_ppi_materials.csv").write_bytes(fetch_url(FRED_PPI_MAT))
-    (RAW / "fred_nber_materials.csv").write_bytes(fetch_url(FRED_NBER_MAT))
     print("Done.")
