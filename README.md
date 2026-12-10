@@ -1,23 +1,17 @@
 # NYC Buildings
 
-**There is a story behind every building in New York: where it stands, what the land was before it, and who built it.**
+**New York is more than Manhattan’s skyline. 868,596 buildings across five boroughs reveal how neighborhoods hold density, how pre-urban ground guides land use, and who builds it.**
 
-A scrolling data story in D3.js, published with GitHub Pages: **[pgdv5100-dvia.github.io/NYC-Buildings](https://pgdv5100-dvia.github.io/NYC-Buildings/)**. It starts with every building completed in New York since 1880, then zooms in on 2026: the 868,596 buildings that stand today.
-
-### Questions
-
-1. How do modern buildings differ from historical ones?
-2. How has the function of buildings changed over time?
-3. What effects do these buildings have?
+An interactive D3.js data story: **[pgdv5100-dvia.github.io/NYC-Buildings](https://pgdv5100-dvia.github.io/NYC-Buildings/)**.
 
 ### Structure
 
-| Plate | Layer | Shows | Data |
+| Plate | View | Shows | Data |
 |---|---|---|---|
-| 01 | Overview (Scroll) | Running total of buildings 1880–2026 (`count` → `volume` w/ 1961 Zoning cut-off → `lost` → `zoom 2026`) | S1, S2 |
-| 02 | Physical (Binder) | Paired 100% pictorial percentage bars: 5-borough count vs. volume rank flip | S1 |
-| 03 | Historical (Binder) | 2-level horizontal icicle: pre-urban ground (USDA Soil Survey) → 2026 PLUTO land use + aligned 1880–2026 era histograms | S1, S3, S4 |
-| 04 | Social (Binder) | 100% pictorial workforce roles → wage portion disparity (`N × median wage`) | S5 |
+| 01 | Overview (Scroll) | Running total, 1880–2026 (`count` → `volume` w/ 1961 Zoning cut-off → `demolitions` → `2026`) | S1, S2 |
+| 02 | Boroughs (2026) | Paired 100-tile facades: 5-borough count vs. volume | S1 |
+| 03 | Land (2026) | Pre-urban ground → 2-level 2026 PLUTO land-use icicle (by volume) | S1, S3, S4 |
+| 04 | Labor (2026) | Paired 100-tile facades: workforce roles vs. wage share (`% pts`) | S5 |
 
 ---
 
@@ -25,81 +19,47 @@ A scrolling data story in D3.js, published with GitHub Pages: **[pgdv5100-dvia.g
 
 | # | Dataset | Publisher | Access | Used for |
 |---|---|---|---|---|
-| S1 | Building Footprints | NYC Office of Technology and Innovation (OTI) | ArcGIS `BUILDING_view/FeatureServer/0` | Standing buildings: construction year, roof height, footprint area, BBL |
-| S2 | Building Historic | NYC OTI | ArcGIS `BUILDING_HISTORIC_view/FeatureServer/0` | Demolished buildings and demolition year |
-| S3 | PLUTO (Primary Land Use Tax Lot Output) | NYC Department of City Planning (DCP) | NYC Open Data `64uk-42ks` | Current land use & lot centroids per tax lot |
-| S4 | New York City Soil Survey (SSURGO, 5 counties: `NY005`, `NY047`, `NY061`, `NY081`, `NY085`) | USDA Natural Resources Conservation Service (NRCS) | Soil Data Access REST API (`sdmdataaccess.sc.egov.usda.gov`) | Pre-urban ground / landfill / marsh / outwash / till beneath standing buildings (Plate 03) |
-| S5 | OEWS May 2025 (MSA 35620) | U.S. Bureau of Labor Statistics | BLS Public Data API v2 | Construction job roles and modern wage disparity (Plate 04) |
+| S1 | Building Footprints | NYC OTI | ArcGIS `BUILDING_view/FeatureServer/0` | Standing buildings: year built, height, footprint, BBL |
+| S2 | Building Historic | NYC OTI | ArcGIS `BUILDING_HISTORIC_view/FeatureServer/0` | Demolished buildings & demolition year |
+| S3 | PLUTO | NYC DCP | NYC Open Data `64uk-42ks` | 2026 land use & tax-lot centroids |
+| S4 | NYC Soil Survey (SSURGO) | USDA NRCS | Soil Data Access REST API (`NY005`, `NY047`, `NY061`, `NY081`, `NY085`) | Pre-urban ground beneath standing buildings |
+| S5 | OEWS May 2025 (MSA 35620) | U.S. BLS | BLS Public Data API v2 | Construction & design roles and wage share |
 
 ### Citations
 
-- NYC Office of Technology and Innovation. (2026). *Building Footprints* [Data set]. NYC Open Data. https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/BUILDING_view/FeatureServer/0. Accessed 23 November 2026.
-- NYC Office of Technology and Innovation. (2026). *Building Historic* [Data set]. NYC Open Data. https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/BUILDING_HISTORIC_view/FeatureServer/0. Accessed 23 November 2026.
-- NYC Department of City Planning. (2026). *Primary Land Use Tax Lot Output (PLUTO)* [Data set]. NYC Open Data. https://data.cityofnewyork.us/resource/64uk-42ks.json. Accessed 23 November 2026.
-- NYC Department of City Planning. (2002). *PLUTO, release 02b* [Data set]. BYTES of the BIG APPLE Archive. https://www.nyc.gov/site/planning/data-maps/open-data/bytes-archive.page. *To be accessed.*
-- U.S. Bureau of Labor Statistics. (*release year at fetch*). *Occupational Employment and Wage Statistics: New York–Newark–Jersey City, NY-NJ (MSA 35620)* [Data set]. https://www.bls.gov/oes/. *To be accessed.*
-
-Record the PLUTO version (e.g. `25v1`) and the OEWS reference period when each is fetched.
+- NYC Office of Technology and Innovation. (2026). *Building Footprints* [Data set]. NYC Open Data. https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/BUILDING_view/FeatureServer/0 (Accessed Nov 23, 2026).
+- NYC Office of Technology and Innovation. (2026). *Building Historic* [Data set]. NYC Open Data. https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/BUILDING_HISTORIC_view/FeatureServer/0 (Accessed Nov 23, 2026).
+- NYC Department of City Planning. (2026). *Primary Land Use Tax Lot Output (PLUTO)* [Data set]. NYC Open Data. https://data.cityofnewyork.us/d/64uk-42ks (Accessed Nov 23, 2026).
+- USDA Natural Resources Conservation Service. (2026). *Soil Survey Geographic Database (SSURGO): New York City (`NY005`, `NY047`, `NY061`, `NY081`, `NY085`)* [Data set]. https://sdmdataaccess.sc.egov.usda.gov
+- U.S. Bureau of Labor Statistics. (2026). *Occupational Employment and Wage Statistics, May 2025: New York–Newark–Jersey City, NY-NJ (MSA 35620)* [Data set]. https://www.bls.gov/oes/
 
 ---
 
 ## Methods
 
-All rules live in `scripts/build_data.py`. If you change one, update this section too.
+Rules live in `scripts/build_data.py`, `scripts/build_landuse.py`, and `scripts/build_labor.py`.
 
-**Which buildings count.** S1 feature codes `2100` (building) and `1006` (cantilevered building): 868,596 records. Garages, sheds and canopies (`5110` etc.) are left out. S2 records count when `LAST_STATUS_TYPE = Demolition`. Most S2 records have no feature code, so those are kept too. 4,389 S2 demolitions of other types are left out.
+- **Buildings:** S1 feature codes `2100` and `1006` (868,596 standing; excludes garages, sheds, canopies). S2 keeps `LAST_STATUS_TYPE = Demolition` (43,102 kept; 4,389 non-building demolitions dropped).
+- **Volume:** Box estimate (`footprint × roof height`, cu ft), with Web Mercator `Shape__Area` corrected by `10.7639 × cos²(lat)` per borough (validated against 44,417 EPSG:2263 Manhattan footprints: median ratio `1.001`).
+- **Overview (Plate 01):** Running total = baseline (8,597 pre-1880 + 6,231 unknown build year) + cumulative completions − cumulative demolitions. *Modern* = built 1961 or later (1961 Zoning Resolution).
+- **Boroughs (Plate 02):** Assigned from first digit of `BASE_BBL`. Manhattan holds 5.1% of buildings and 33.8% of volume; Queens holds 38.5% of buildings and 22.9% of volume.
+- **Land (Plate 03):** PLUTO tax-lot centroids spatially joined (point-in-polygon) to USDA SSURGO polygons and grouped into 4 pre-urban ground types (867,412 matched). PLUTO’s 11 land-use codes fold into 5 groups: Residential (1–3), Mixed use (4), Commercial (5), Institutional (8), and Industrial & Other (6, 7, 9, 10, 11). Weighted by 2026 building volume.
+- **Labor (Plate 04):** 21 BLS SOC building-delivery occupations (295,200 workers in MSA 35620) grouped into 9 roles sorted by weighted median annual wage. Wage share = `(workers × median annual wage) / $24.7B`; `Diff (% pts)` = `wage share − worker share`.
 
-**Volume.** `roof height × footprint area`, in cubic feet. This is a box: it ignores setbacks and spires, so towers on podiums are overstated.
+## Notes
 
-**Footprint area.** The ArcGIS services return `Shape__Area` in Web Mercator square metres, which inflates area by sec²(latitude). True sq ft = `Shape__Area × 10.7639 × cos²(lat)`, using one latitude per borough. Checked against 44,417 Manhattan footprints in true state-plane feet (EPSG:2263): median ratio 1.001, middle 80% of buildings between −1.5% and +1.8%.
-
-**Running total (Plate 01).** For each year *y*: completed so far = starting stock + all buildings completed by *y*, including ones demolished since; demolished so far = S2 demolitions by *y*; standing = completed − demolished. The 2026 bar equals the S1 count, 868,596. The starting stock is buildings completed before 1880 or with no construction year.
-
-**Modern vs historic.** *Modern* means a construction year of 1961 or later; *historic* means built before 1961. The 1961 Zoning Resolution replaced NYC's 1916 setback rules with Floor Area Ratio (FAR) and plaza bonuses, ushering in sheer modernist towers—and cleanly clears the 1945 and 1960 tax-record rounding spikes. Set by `MODERN_YEAR` in `scripts/build_data.py`.
-
-**Land use.** S1 buildings are joined to S3 through `MAPPLUTO_BBL`, which matches 99.98% of them; 1,261 buildings have no land use. PLUTO's 11 codes are grouped into Residential (1–3), Mixed use (4), Commercial (5), Industrial (6), Institutional (8), Open space (9) and Other (7, 10, 11: transport, parking, vacant).
-
-**2026 by borough.** Borough comes from the first digit of `BASE_BBL`.
-
-| Borough | Share of buildings | Share of volume |
-|---|---:|---:|
-| Manhattan | 5.1% | 33.8% |
-| Bronx | 10.3% | 12.0% |
-| Brooklyn | 31.7% | 25.1% |
-| Queens | 38.5% | 22.9% |
-| Staten Island | 14.4% | 6.2% |
-
-## Caveats
-
-1. **Demolitions are recorded only from 1996** (4 stray records in 1991–95). Earlier years show the buildings that survived, never the ones that were lost.
-2. **20,638 demolished buildings (43%) have no roof height.** They are counted but add no volume, so demolished volume is understated. 500 standing buildings also have no height.
-3. **Construction years cluster on round numbers.** Older years come from tax records: 1920 (89,000), 1930, 1925, 1950 and 1910 spike. Read pre-1950 years by decade, not by single year.
-4. **2026 is a partial year.** It holds 503 demolitions so far.
-5. **Known errors are kept as recorded,** e.g. 270 Park Avenue at 700 ft, and Steinway Tower dated 1924.
-6. **A building's volume is not its floor area.** For floor area, use PLUTO `bldgarea`.
+- **Demolitions start in 1996** (plus 4 stray 1991–95 records); earlier years show surviving stock only.
+- **Missing heights:** 47.9% of demolished buildings (20,638, including 90.2% pre-2011) and 500 standing buildings lack roof height, understating demolished volume.
+- **Rounded years & partial 2026:** Pre-1950 tax-record build years spike on round numbers (1920, 1925, 1930, 1950); 2026 is a partial year. Box volume ignores setbacks and spires and is not floor area (`bldgarea`).
+- **Unmatched lots (Plate 03):** 1,184 buildings (0.14%) sit on piers, over water, or outside mapped soil polygons.
+- **Metro proxy & base pay (Plate 04):** MSA 35620 proxies NYC’s construction workforce; BLS medians report base pay only (excluding union fringe benefits and cash labor).
 
 ---
 
-## Repository
-
-```
-index.html                 the story (GitHub Pages serves the repo root)
-assets/css/tokens.css      colours, type, spacing
-assets/css/site.css        shared components
-assets/js/main.js          loads data, connects scroll steps to charts
-assets/js/chapters/*.js    one module per plate
-data/*.json                small, processed files the site reads (committed)
-data/raw/                  full downloads, ~190 MB (gitignored; rebuild with the fetch script)
-scripts/                   Python pipeline
-process/                   Prototype It 1 deck (.pptx) and style guide (.pdf)
-```
-
-### Run locally
+## Run locally
 
 ```sh
-uv run --with certifi python scripts/fetch_citywide.py   # once, ~10 min: data/raw/
-python3 scripts/build_data.py                           # data/overview.json, data/snapshot.json
-python3 -m http.server 8000                             # open http://localhost:8000
+python3 -m http.server 8000   # open http://localhost:8000 (no build step; D3 v7 via jsDelivr)
 ```
 
-No build step. D3 v7 loads from jsDelivr as an ES module.
+To rebuild `data/*.json` from raw sources, run `fetch_citywide.py`, `fetch_soils.py`, `fetch_labor.py`, then `build_data.py`, `build_landuse.py`, and `build_labor.py` under `scripts/`.

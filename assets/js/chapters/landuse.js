@@ -628,9 +628,9 @@ export function landUse(el, D, tip) {
     const heads = isIcicle
       ? [
           { id: "h1", x: icChildX - 8, anchor: "end", text: "PRE-URBAN GROUND" },
-          { id: "h2", x: icChildX + 8, anchor: "start", text: "2026 LAND USE" },
+          { id: "h2", x: icChildX + 8, anchor: "start", text: "2026 LAND USE · BY VOLUME" },
         ]
-      : [{ id: "h1", x: towerX + towerW / 2, anchor: "middle", text: "PRE-URBAN GROUND" }];
+      : [{ id: "h1", x: towerX + towerW / 2, anchor: "middle", text: "PRE-URBAN GROUND · BY VOLUME" }];
 
     gHeads.selectAll("text").interrupt("layout");
     gHeads.selectAll("text").data(heads, d => d.id).join(
@@ -655,7 +655,13 @@ export function landUse(el, D, tip) {
     },
     tableHtml() {
       const luCols = D.landUseOrder;
-      return `<table>
+      return `<div class="data-notes">
+          <p><strong>Source</strong>USDA Natural Resources Conservation Service (NRCS) <em>NYC Soil Survey</em> (SSURGO, all 5 counties) joined to NYC OTI <em>Building Footprints</em> and NYC Dept. of City Planning <em>PLUTO</em> (2026).</p>
+          <p><strong>Processing</strong>Each PLUTO tax-lot centroid was spatially joined (point-in-polygon) to a USDA soil map unit and grouped into 4 pre-urban ground types. PLUTO’s 11 land-use codes were folded into 5 categories: Residential (1–3), Mixed use (4), Commercial (5), Institutional (8), and Industrial &amp; Other (6: industrial/manufacturing, 7: transportation/utility, 9: open space, 10: parking, 11: vacant/unmatched).</p>
+          <p><strong>Notes</strong>867,412 of 868,596 buildings matched a soil polygon; 1,184 (0.14%) sit on piers, over water, or outside mapped soil boundaries. All bars and percentages are weighted by 2026 building volume, not land area or building count.</p>
+        </div>
+        <p class="table-note">Land-use columns show each category’s share of that ground type’s 2026 building volume.</p>
+        <table>
         <thead><tr><th>Pre-urban ground</th><th class="n">Buildings</th><th class="n">Volume share</th>${luCols.map(l => `<th class="n">${l}</th>`).join("")}</tr></thead>
         <tbody>${D.grounds.map(g => `<tr>
           <td>${g.short}</td>

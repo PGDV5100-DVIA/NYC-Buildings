@@ -55,7 +55,7 @@ export function labor(el, D, tip) {
   // zero     (0%) -> warm neutral stone
   // negative (< 0%, earns smaller share of wages than workers) -> burnt terracotta-orange
   const diffPct = r => (r.payShare - r.empShare) * 100;
-  const fmtShift = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
+  const fmtShift = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}% pts`;
   const shiftColor = d3.scaleLinear()
     .domain([-4.6, -2.3, -0.4, 0, 0.4, 2.3, 4.6])
     .range(["#A83E1B", "#CE6A45", "#E2B29C", "#EAE5DA", "#AEC3D4", "#557997", "#1A3650"])
@@ -106,7 +106,7 @@ export function labor(el, D, tip) {
     tip.show(e, head +
       `<div class="tip-rows">` +
         `<div class="tip-row"><span class="tip-k">Workers</span><span class="tip-v">${pct(r.empShare)}<span class="tip-v-sub">${fmt(r.emp)}</span></span></div>` +
-        `<div class="tip-row"><span class="tip-k">Wage portion</span><span class="tip-v">${pct(r.payShare)}<span class="tip-v-sub">${diffStr}</span></span></div>` +
+        `<div class="tip-row"><span class="tip-k">Wage share</span><span class="tip-v">${pct(r.payShare)}<span class="tip-v-sub">${diffStr}</span></span></div>` +
         `<div class="tip-row"><span class="tip-k">Median wage</span><span class="tip-v">$${fmt(r.medianAnnual)}/yr</span></div>` +
       `</div>`);
   }
@@ -312,7 +312,7 @@ export function labor(el, D, tip) {
       const isBold = d.role === "Construction Managers" || d.role === "Construction Laborers";
       const pctCol = col;
       const subText = mode === "right"
-        ? `${fmtShift(diff)} share`
+        ? fmtShift(diff)
         : mode === "single"
         ? `${fmt(d.emp)} workers, ${moneyK(d.medianAnnual)}/yr`
         : `${fmt(d.emp)} workers`;
@@ -491,7 +491,7 @@ export function labor(el, D, tip) {
     const heads = isWages
       ? [
           { id: "hl", x: leftX + colW / 2, text: "% OF WORKERS BY ROLE" },
-          { id: "hr", x: rightX + colW / 2, text: "WAGE PORTION" },
+          { id: "hr", x: rightX + colW / 2, text: "WAGE SHARE" },
         ]
       : [{ id: "hl", x: leftX + colW / 2, text: "% OF WORKERS BY ROLE" }];
 
@@ -529,14 +529,20 @@ export function labor(el, D, tip) {
       draw(same ? 0 : 650);
     },
     tableHtml() {
-      return `<table>
-        <thead><tr><th>Role group (BLS OEWS May ${D.oewsYear}, MSA 35620)</th><th class="n">Workers</th><th class="n">Workforce %</th><th class="n">Median annual</th><th class="n">Payroll %</th></tr></thead>
+      return `<div class="data-notes">
+          <p><strong>Source</strong>U.S. Bureau of Labor Statistics (BLS) <em>Occupational Employment and Wage Statistics (OEWS)</em>, May ${D.oewsYear}, New York–Newark–Jersey City, NY–NJ metropolitan area (MSA ${D.area}).</p>
+          <p><strong>Processing</strong>21 core building-delivery occupations (295,200 workers across construction trades plus managers, architects, civil engineers, estimators, and drafters) are grouped into 9 roles ordered by weighted median annual wage. Wage share is modeled as workers × median annual wage divided by total modeled wages ($24.7B); Diff (% pts) is wage share minus worker share.</p>
+          <p><strong>Notes</strong>Metro-area data serves as a proportional proxy for NYC’s construction workforce (city-only occupational breakdowns are not published by BLS). Wages reflect base median annual pay only and exclude union fringe benefits (pension, health, annuity funds) and informal or cash labor.</p>
+        </div>
+        <table>
+        <thead><tr><th>Role group (BLS OEWS May ${D.oewsYear}, MSA ${D.area})</th><th class="n">Workers</th><th class="n">Worker share</th><th class="n">Median annual</th><th class="n">Wage share</th><th class="n">Diff (% pts)</th></tr></thead>
         <tbody>${D.roles.map(r => `<tr>
           <td>${r.role}</td>
           <td class="n">${fmt(r.emp)}</td>
           <td class="n">${pct(r.empShare)}</td>
           <td class="n">$${fmt(r.medianAnnual)}</td>
           <td class="n">${pct(r.payShare)}</td>
+          <td class="n">${fmtShift(diffPct(r))}</td>
         </tr>`).join("")}</tbody></table>`;
     },
   };

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC Buildings</title>
-<meta name="description" content="868,596 buildings in New York City: where they stand, what ground lies beneath them, and who built them.">
-<link rel="stylesheet" href="assets/css/site.css?v=14">
+<meta name="description" content="New York is more than Manhattan's skyline. Explore its 868,596 standing buildings across boroughs, pre-urban ground, and the workforce that builds the city.">
+<link rel="stylesheet" href="assets/css/site.css?v=16">
 </head>
 <body>
 
 <!-- OPENING -->
 <header class="sheet sheet-hero">
   <h1>NYC Buildings</h1>
-  <p class="lede">Understanding the changing cityscape through buildings data. 868,596 buildings stand in NYC today, each with its own history of when and where it was erected, what ground it claims, and who built it.</p>
+  <p class="lede">New York is more than Manhattan’s skyline. 868,596 buildings across five boroughs reveal how neighborhoods hold density, how pre-urban ground guides land use, and who builds it.</p>
 </header>
 
 <!-- OVERVIEW: 1880–2026 SCROLL -->
@@ -31,30 +31,30 @@
       <div class="step is-active" data-chart="overview" data-step="count">
         <h3>Count</h3>
         <p class="step-stat">868,596 buildings stand in 2026</p>
-        <p>Each bar tracks the cumulative total of standing buildings since 1880. The 1961 New York’s Zoning Resolution marked the city’s modern building era by favouring taller, straight-sided towers.</p>
+        <p>Each bar tracks the cumulative total of standing buildings since 1880. New York’s 1961 Zoning Resolution ushered in the modern era by favoring taller, straight-sided towers.</p>
+        <p class="step-hint">Use <kbd>←</kbd> and <kbd>→</kbd> to step through views.</p>
       </div>
       <div class="step" data-chart="overview" data-step="volume">
         <h3>Volume</h3>
         <p class="step-stat">85.8B cu ft standing in 2026</p>
-        <p>Calculated by footprint × roof height. Buildings completed from 1961 onward jump from 23.3% of count to 40.3% of total volume, packing nearly twice the space into each building.</p>
+        <p>Estimated as footprint × roof height. Buildings completed from 1961 onward jump from 23.3% of stock to 40.3% of total volume, packing nearly twice the space into each structure.</p>
       </div>
       <div class="step" data-chart="overview" data-step="lost">
         <h3>Demolitions</h3>
         <p class="step-stat">43,102 buildings demolished</p>
-        <p>City demolition records start from 1996, shown below zero in orange. Over those thirty years, NYC built two buildings for every one torn down (86,899 built), but added nearly seven times as much volume as smaller structures gave way to larger ones (16.05B cu ft added).</p>
-        <p class="step-hint">Use <kbd>←</kbd> and <kbd>→</kbd> to flick back to previous views.</p>
+        <p>City demolition records begin in 1996, shown below zero in orange. Over those thirty years, NYC built two buildings for every one torn down (86,899 built), as smaller structures steadily gave way to larger ones.</p>
       </div>
       <div class="step" data-chart="overview" data-step="zoom">
         <h3>2026</h3>
         <p class="step-stat">868,596 buildings<br>85.8B cu ft</p>
-        <p>Isolating today's standing stock lets us look inside the city as it stands: where these buildings cluster across the five boroughs, what terrain lies beneath them, and who raised them.</p>
+        <p>Isolating today’s stock lets us look past the skyline: how buildings distribute across the five boroughs, what terrain lies beneath them, and who raises them.</p>
         <button type="button" class="cta-link" id="enter-binder">Explore 2026 ↓</button>
       </div>
     </div>
     <div class="fig" id="fig-overview"></div>
   </div>
   <details class="data-table" id="table-overview">
-    <summary>Reference data: 1880–2026</summary>
+    <summary>Data &amp; methods: 1880–2026</summary>
     <div class="table-wrap"></div>
   </details>
 </section>
@@ -69,7 +69,7 @@
     </button>
     <button type="button" class="folder-tab" role="tab" aria-selected="false" data-plate="landuse">
       <span class="tab-label">Land</span>
-      <span class="tab-sub">Before vs. today</span>
+      <span class="tab-sub">Ground vs. use</span>
     </button>
     <button type="button" class="folder-tab" role="tab" aria-selected="false" data-plate="labor">
       <span class="tab-label">Labor</span>
@@ -108,18 +108,19 @@
   </div>
 
   <details class="data-table" id="table-binder">
-    <summary id="table-binder-summary">Reference data</summary>
+    <summary id="table-binder-summary">Data &amp; methods</summary>
     <div class="table-wrap" id="table-binder-wrap"></div>
   </details>
 </section>
 
 <!-- NOTES -->
 <footer class="sheet sheet-footer" id="notes">
-  <p class="lede closing-placeholder">New York's 868,596 buildings are more than a skyline. They record where density concentrates, how historic ground still directs modern land use, and how unevenly the rewards of building the city are shared among the workers who raise it.</p>
-  <p class="caption"><strong>Sources:</strong> NYC OTI Building Footprints &amp; Historic; NYC DCP PLUTO; USDA NRCS NYC Soil Survey (SSURGO); U.S. BLS OEWS May 2025 (MSA 35620). <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">Methods &amp; citations</a>.</p>
+  <p class="lede closing">The data behind New York’s 868,596 buildings reveal its sprawl across the outer boroughs versus Manhattan’s mass, ancient shorelines and marshes still steering land use, and the vast workforce whose pay concentrates at the top.</p>
+  <p class="closing-line">Look past the skyline and facades to find the stories yet to be discovered.</p>
+  <p class="caption"><strong>Sources:</strong> NYC Office of Technology &amp; Innovation (Building Footprints &amp; Historic); NYC Dept. of City Planning (PLUTO); USDA Natural Resources Conservation Service (NYC Soil Survey); U.S. Bureau of Labor Statistics (OEWS, May 2025). <a href="https://github.com/PGDV5100-DVIA/NYC-Buildings#data-sources">Full methods &amp; citations</a>.</p>
 </footer>
 
 <div class="tip" role="tooltip"></div>
-<script type="module" src="assets/js/main.js?v=19"></script>
+<script type="module" src="assets/js/main.js?v=20"></script>
 </body>
 </html>

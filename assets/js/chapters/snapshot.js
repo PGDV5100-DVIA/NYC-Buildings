@@ -452,7 +452,12 @@ export function snapshot(el, D, tip) {
     },
     tableHtml() {
       const sorted = [...full].sort((a, b) => a.rankVol - b.rankVol);
-      return `<table>
+      return `<div class="data-notes">
+          <p><strong>Source</strong>NYC OTI <em>Building Footprints</em> (2026), 868,596 standing buildings.</p>
+          <p><strong>Processing</strong>Borough is assigned from the first digit of <code>BASE_BBL</code>. Volume is estimated as footprint × roof height using latitude-corrected footprints (cos²(lat) per borough). Each facade tile equals 1% of the citywide total (~8,686 buildings or ~0.86B cu ft).</p>
+          <p><strong>Notes</strong>Box volume ignores setbacks, courtyards, and spires, which can modestly overstate stepped towers on wide podiums. 500 standing buildings have no recorded roof height and contribute zero volume.</p>
+        </div>
+        <table>
         <thead><tr><th>Borough</th><th class="n">Buildings</th><th class="n">Share</th><th class="n">Count rank</th><th class="n">Volume (cu ft)</th><th class="n">Share</th><th class="n">Vol. rank</th><th class="n">Avg cu ft / bldg</th></tr></thead>
         <tbody>${sorted.map(d => `<tr>
           <td>${d.borough}</td>

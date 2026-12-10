@@ -26,7 +26,12 @@ export function overview(el, D, tip, tableEl) {
   if (tableEl) {
     const picks = [1880, 1900, 1920, 1940, 1960, 1961, 1980, 2000, 2026];
     const byY = (s, y) => s.rows.find(r => r.y === y);
-    tableEl.innerHTML = `<table>
+    tableEl.innerHTML = `<div class="data-notes">
+        <p><strong>Source</strong>NYC Office of Technology &amp; Innovation (OTI) <em>Building Footprints</em> (2026) and <em>Building Historic</em> (demolitions).</p>
+        <p><strong>Processing</strong>Includes standing buildings (feature codes 2100 and 1006; excludes garages, sheds, and canopies) and recorded demolitions. Volume is a box estimate (footprint × roof height), with Web Mercator footprint areas corrected by cos²(latitude) per borough. Pre-1880 structures (8,597) and buildings without a recorded build year (6,231) are folded into the 1880 baseline.</p>
+        <p><strong>Notes</strong>Demolition records start in 1996 (plus 4 stray records in 1991–95), so earlier years show surviving buildings only. Nearly half of demolished records (47.9%, including 90.2% pre-2011) lack a roof height, understating demolished volume. Pre-1950 tax-record build years cluster on round numbers (1920, 1925, 1930, 1950), and 2026 is a partial year.</p>
+      </div>
+      <table>
       <thead><tr><th>Year</th><th class="n">Standing buildings</th><th class="n">Standing volume (cu ft)</th><th class="n">Cumulative demolished</th></tr></thead>
       <tbody>${picks.map(y => {
         const c = byY(series[0], y), v = byY(series[1], y);
@@ -233,7 +238,7 @@ export function overview(el, D, tip, tableEl) {
       : [
           { k: "s1", text: "of total volume", fill: "var(--ink)", weight: "500" },
           { k: "s2", text: `from just ${Math.round(modPctCount)}% of buildings`, fill: "var(--modern)", weight: "600" },
-          { k: "s3", text: "built since 1961", fill: "var(--ink-2)", weight: "400" },
+          { k: "s3", text: "completed since 1961", fill: "var(--ink-2)", weight: "400" },
         ];
     const statY = byMid - (isCount ? 6 : 12);
 

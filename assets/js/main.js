@@ -1,10 +1,10 @@
 // Loads datasets, wires Plate 01 scroll and the 2026 tabbed explorer (Boroughs / Land / Labor).
 // Each tab is an independent section: its Prev/Next controls and step cards stop at that tab's bounds.
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { overview } from "./chapters/overview.js?v=11";
-import { snapshot } from "./chapters/snapshot.js?v=9";
-import { landUse } from "./chapters/landuse.js?v=12";
-import { labor } from "./chapters/labor.js?v=16";
+import { overview } from "./chapters/overview.js?v=12";
+import { snapshot } from "./chapters/snapshot.js?v=10";
+import { landUse } from "./chapters/landuse.js?v=13";
+import { labor } from "./chapters/labor.js?v=17";
 
 const tipEl = document.querySelector(".tip");
 const tip = {
@@ -84,7 +84,7 @@ const SECTIONS = {
   snapshot: {
     id: "snapshot",
     title: "Boroughs",
-    summary: "How NYC's 868,596 standing buildings and their volumes distribute across the five boroughs.",
+    summary: "How NYC’s 868,596 standing buildings, and their physical mass, divide across the five boroughs.",
     keyClass: "key-rows",
     keyHtml: `
       <div class="key-row">
@@ -101,39 +101,39 @@ const SECTIONS = {
       {
         id: "count",
         title: "Share of buildings",
-        note: "Counting by structures gives the same weight to a detached house in Queens as a supertall in Manhattan.",
-        meta: "",
+        note: "Counting by structures gives a detached house in Queens the same weight as a Midtown supertall.",
+        meta: "NYC OTI Building Footprints (2026).",
       },
       {
         id: "volume",
         title: "Count vs. volume",
-        note: "Weighing each building by size reveals how verticality reshapes the city as the smallest island holds the largest share of physical mass.",
-        meta: "",
+        note: "Weighting each building by volume shows how verticality flips the map: the smallest borough holds the largest share of the city’s built mass.",
+        meta: "NYC OTI Building Footprints (2026). Volume estimated as footprint × roof height.",
       },
     ],
   },
   landuse: {
     id: "landuse",
     title: "Land",
-    summary: "What terrain lay beneath NYC's buildings, and how that land is being used today.",
+    summary: "What pre-urban terrain lies beneath NYC’s built volume, and how that land is used today.",
     details: LAND_DETAILS,
     beats: [
       {
         id: "ground",
         title: "Pre-urban ground",
-        note: "New York manufactured a large part of the ground it stands on through reclaimed shorelines, rubble fill, and filled marshes and wetland, in addition to its native geology.",
+        note: "More than a quarter of NYC’s built volume stands on manufactured ground: reclaimed shorelines, rubble fill, and filled wetlands, alongside its native geology.",
         keyHtml: `
           <span><i class="sw" style="background:#8A7E72"></i>Upland Till &amp; Bedrock</span>
           <span><i class="sw" style="background:#B59C78"></i>Outwash Plains</span>
           <span><i class="sw" style="background:#6D7A82"></i>Landfill &amp; Made Land</span>
           <span><i class="sw" style="background:#6D857B"></i>Filled Marsh</span>
         `,
-        meta: "867,412 buildings matched to USDA NRCS NYC Soil Survey polygons (SSURGO).",
+        meta: "Sized by 2026 building volume. 867,412 buildings matched to USDA NYC Soil Survey polygons.",
       },
       {
         id: "icicle",
         title: "Ground → 2026 land use",
-        note: "Today, pre-urban terrain acts like an invisible zoning map where flat plains absorbed residential expansion, engineered shorelines drew commercial waterfront towers, and filled marshes were left to industry.",
+        note: "Historic terrain still acts like an invisible zoning map: flat outwash plains absorbed housing, made shorelines drew commercial towers, and filled marshes went largely to industry and infrastructure.",
         keyHtml: `
           <span><i class="sw" style="background:var(--lu-residential)"></i>Residential</span>
           <span><i class="sw" style="background:var(--lu-mixed)"></i>Mixed use</span>
@@ -141,28 +141,28 @@ const SECTIONS = {
           <span><i class="sw" style="background:var(--lu-institutional)"></i>Institutional</span>
           <span><i class="sw" style="background:var(--lu-industrial)"></i>Industrial &amp; Other</span>
         `,
-        meta: "USDA NRCS Soil Survey × 2026 PLUTO. Click any ground layer to zoom.",
+        meta: "Sized by building volume (USDA Soil Survey × 2026 PLUTO). Click any ground layer to zoom.",
       },
     ],
   },
   labor: {
     id: "labor",
     title: "Labor",
-    summary: "Who builds New York City today, and how pay divides across trades.",
+    summary: "Who builds the NYC metro area today, and how total wages divide across roles.",
     beats: [
       {
         id: "roles",
         title: "Workforce by role (2025)",
-        note: "New York’s skyline is largely credited to developers and architects, but it wouldn’t be possible without the hands-on building from the trades and labourers who make up the majority of the workforce.",
+        note: "New York’s skyline is often credited to developers and architects, yet hands-on trades and general laborers make up the bulk of the workforce.",
         keyHtml: "",
-        meta: "BLS OEWS May 2025 (NYC Metro MSA 35620). Base wages only, excluding union fringe & cash labor.",
+        meta: "NYC metro area (U.S. BLS, May 2025). Base wages only; excludes union fringe benefits and cash labor.",
       },
       {
         id: "wages",
-        title: "Workers vs. wage portion (2025)",
-        note: "Comparing workers to total wages shows a divide between the roles that claim a larger slice of payroll than their headcount, while the building trades and general labor compresses below the line.",
-        keyHtml: `<div class="wage-grad-legend"><div class="wage-grad-label">Wage share vs. worker share</div><div class="wage-grad-bar"></div><div class="wage-grad-ticks"><span>−4.6%</span><span style="left:56.1%">0%</span><span>+3.6%</span></div></div>`,
-        meta: "Wage portion modeled as workers × median annual wage (BLS OEWS May 2025, MSA 35620).",
+        title: "Workers vs. wage share (2025)",
+        note: "Comparing headcount to wage share divides the workforce in two: management, design, oversight, and heavy structural roles account for a larger slice of total wages than their headcount, while electrical, plumbing, carpentry, finishing, and general labor sit below the line.",
+        keyHtml: `<div class="wage-grad-legend"><div class="wage-grad-label">Wage share minus worker share (% pts)</div><div class="wage-grad-bar"></div><div class="wage-grad-ticks"><span>−4.6% pts</span><span style="left:56.1%">0</span><span>+3.6% pts</span></div></div>`,
+        meta: "Wage share modeled as workers × median annual wage (U.S. BLS, May 2025).",
       },
     ],
   },
@@ -245,8 +245,8 @@ function renderSection(sectionId, beatIdx = beatState[sectionId], animateFromBar
     panel.classList.toggle("is-active", panel.dataset.plate === sectionId);
   });
 
-  // Reference table
-  els.tableSummary.textContent = `Reference data: ${sec.title}`;
+  // Data & methods drawer
+  els.tableSummary.textContent = `Data & methods: ${sec.title}`;
   const chart = binderCharts[sectionId];
   if (chart) {
     chart.step(beat.id, { fromBar: animateFromBar, tabSwitch: prevSec !== sectionId });
